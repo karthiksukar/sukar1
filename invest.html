@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner & Invest | SUKAR GREEN ENERGY</title>
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://sukargreenenergy.com/invest" />
+
+    <!-- Favicon using your new SK Icon -->
+    <link rel="icon" type="image/png" href="sukar_new_icon.png">
+
+    <!-- Organization Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Sukar Green Energy",
+      "url": "https://sukargreenenergy.com",
+      "logo": "https://sukargreenenergy.com/sukar_new_icon.png"
+    }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Configuration matching index.html -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-black': '#070B09',
+                        'brand-dark': '#0E1512',
+                        'brand-green': '#22C55E',
+                        'brand-emerald': '#16A34A',
+                        'brand-light': '#F4F7F5',
+                    },
+                    fontFamily: {
+                        'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'display': ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { filter: 'drop-shadow(0 0 8px rgba(34, 197, 94, 0.4))' },
+                            '50%': { filter: 'drop-shadow(0 0 22px rgba(34, 197, 94, 0.85))' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F4F7F5;
+            color: #1F2937;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .sukar-highlight {
+            background: linear-gradient(120deg, #22C55E 0%, #4ADE80 50%, #16A34A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(34, 197, 94, 0.25);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.12s; }
+        .reveal-delay-2 { transition-delay: 0.24s; }
+        .reveal-delay-3 { transition-delay: 0.36s; }
+
+        /* Navigation active underline */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #22C55E;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link.active {
+            color: #22C55E;
+        }
+
+        /* Custom range slider styling */
+        input[type="range"].invest-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.15);
+            outline: none;
+        }
+        input[type="range"].invest-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #22C55E;
+            cursor: pointer;
+            border: 3px solid #070B09;
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+            transition: transform 0.2s ease;
+        }
+        input[type="range"].invest-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type="range"].invest-slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #22C55E;
+            cursor: pointer;
+            border: 3px solid #070B09;
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+        }
+
+        /* Preloader */
+        #preloader {
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #preloader.hidden-loader {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070B09;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #22C55E;
+            border-radius: 4px;
+        }
+
+        /* Seamless Infinite Oversized Marquee (Matching index.html) */
+        .marquee-section {
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background-color: #0E1512;
+            position: relative;
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+            animation: marqueeScroll 32s linear infinite;
+        }
+        .marquee-item {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: 200px;
+            line-height: 0.78;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            color: rgba(34, 197, 94, 0.18);
+            padding-right: 0.35em;
+            user-select: none;
+            pointer-events: none;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        @media (max-width: 1024px) {
+            .marquee-section { height: 115px; }
+            .marquee-item { font-size: 140px; }
+        }
+        @media (max-width: 640px) {
+            .marquee-section { height: 75px; }
+            .marquee-item { font-size: 92px; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-green selection:text-brand-black">
+
+    <!-- Preloader with your new SK Icon -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-brand-black flex flex-col items-center justify-center">
+        <img src="sukar_new_icon.png" alt="SUKAR Icon" class="w-20 h-20 object-contain animate-pulse-glow mb-4 rounded-xl"
+             onerror="this.onerror=null; this.src='https://placehold.co/80x80/070B09/22C55E?text=SK';">
+        <p class="font-display text-white tracking-[0.3em] text-sm uppercase animate-pulse">
+            <span class="text-brand-green font-bold">SUKAR</span> Green Energy
+        </p>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <a href="index.html" class="flex items-center group focus:outline-none">
+                <img src="sukar_new_white_bg.png" alt="SUKAR GREEN ENERGY" 
+                     class="h-10 sm:h-12 w-auto object-contain rounded transition-transform duration-300 group-hover:scale-105"
+                     onerror="this.onerror=null; this.src='https://placehold.co/220x48/070B09/22C55E?text=SUKAR+GREEN+ENERGY';">
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="nav-link text-white/90 text-sm font-semibold tracking-wide uppercase transition-colors hover:text-brand-green">Home</a>
+                <a href="about.html" class="nav-link text-white/90 text-sm font-semibold tracking-wide uppercase transition-colors hover:text-brand-green">About Us</a>
+                <a href="services.html" class="nav-link text-white/90 text-sm font-semibold tracking-wide uppercase transition-colors hover:text-brand-green">Services</a>
+                <a href="projects.html" class="nav-link text-white/90 text-sm font-semibold tracking-wide uppercase transition-colors hover:text-brand-green">Projects</a>
+                <a href="invest.html" class="nav-link active text-brand-green text-sm font-semibold tracking-wide uppercase transition-colors hover:text-white">Invest</a>
+                <a href="contact.html" class="bg-brand-green hover:bg-brand-emerald text-brand-black font-bold text-sm px-6 py-2.5 rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(34,197,94,0.3)] hover:shadow-[0_0_30px_rgba(34,197,94,0.6)] transform hover:-translate-y-0.5">
+                    Contact Us
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors" aria-label="Open menu">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Fullscreen Drawer -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-brand-black/98 backdrop-blur-xl transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
+        <div class="flex justify-between items-center p-5 border-b border-white/10">
+            <img src="sukar_new_white_bg.png" alt="SUKAR GREEN ENERGY" class="h-10 w-auto object-contain rounded"
+                 onerror="this.onerror=null; this.src='https://placehold.co/180x40/070B09/22C55E?text=SUKAR';">
+            <button id="close-menu-button" class="p-2 text-white/80 hover:text-brand-green transition-colors" aria-label="Close menu">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <nav class="flex flex-col p-6 space-y-2 flex-grow">
+            <a href="index.html" class="text-white hover:text-brand-green text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">Home</a>
+            <a href="about.html" class="text-white hover:text-brand-green text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">About Us</a>
+            <a href="services.html" class="text-white hover:text-brand-green text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">Services</a>
+            <a href="projects.html" class="text-white hover:text-brand-green text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">Projects</a>
+            <a href="invest.html" class="text-brand-green text-2xl font-display font-bold py-4 border-b border-white/10">Partner &amp; Invest</a>
+            <a href="contact.html" class="mt-6 text-center bg-brand-green text-brand-black font-bold text-lg py-4 rounded-xl shadow-lg">Get in Touch</a>
+        </nav>
+        <div class="p-6 flex items-center space-x-3 border-t border-white/10">
+            <img src="sukar_new_icon.png" alt="SK" class="w-8 h-8 object-contain rounded">
+            <span class="text-white/50 text-sm">&copy; <span class="current-year"></span> Sukar Green Energy</span>
+        </div>
+    </div>
+
+    <main>
+        <!-- PAGE HERO BANNER -->
+        <section id="hero-section" class="relative bg-brand-black pt-36 pb-20 sm:pt-44 sm:pb-28 overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_center,rgba(34,197,94,0.18),transparent_65%)] pointer-events-none"></div>
+            <img src="sukar_new_icon.png" alt="" aria-hidden="true"
+                 class="absolute -right-16 -bottom-16 w-80 h-80 object-contain opacity-[0.06] pointer-events-none select-none">
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <div class="inline-flex items-center space-x-2 bg-brand-green/10 border border-brand-green/30 px-4 py-1.5 rounded-full mb-6 reveal active">
+                    <img src="sukar_new_icon.png" alt="SK" class="w-5 h-5 object-contain rounded">
+                    <span class="text-brand-green text-xs font-bold uppercase tracking-widest">Project Co-Investment Program</span>
+                </div>
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 reveal active reveal-delay-1">
+                    Invest in <span class="sukar-highlight">Real Solar</span> Infrastructure
+                </h1>
+                <p class="text-gray-300 text-base sm:text-xl max-w-2xl mx-auto leading-relaxed mb-10 reveal active reveal-delay-2">
+                    Partner directly with <strong class="text-white">SUKAR GREEN ENERGY</strong> on awarded utility-scale solar projects with a targeted <strong class="text-brand-green">20% return</strong> over an approximate <strong class="text-white">5-month execution cycle</strong>.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal active reveal-delay-3">
+                    <a href="#calculator" class="w-full sm:w-auto bg-brand-green hover:bg-brand-emerald text-brand-black font-bold px-8 py-4 rounded-full transition-all duration-300 shadow-[0_0_25px_rgba(34,197,94,0.4)] hover:shadow-[0_0_35px_rgba(34,197,94,0.65)] transform hover:-translate-y-0.5">
+                        Calculate Projected Returns
+                    </a>
+                    <a href="#inquiry-form" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-8 py-4 rounded-full transition-all duration-300">
+                        Request Investor Deck
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- KEY METRICS STRIP -->
+        <section class="bg-brand-dark border-y border-white/10 py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-brand-green">20%</p>
+                        <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">Target Interest Return</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-white">~5 Months</p>
+                        <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">Approx. Project Cycle</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-brand-green">10+ MW</p>
+                        <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">New RCCL Awarded</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-white">Project-Based</p>
+                        <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">Direct Capital Tie-In</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE RETURN CALCULATOR -->
+        <section id="calculator" class="py-20 lg:py-28 bg-brand-light relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Left Explanation -->
+                    <div class="lg:col-span-5 reveal">
+                        <div class="inline-flex items-center space-x-2 text-brand-emerald font-bold text-xs uppercase tracking-widest mb-3">
+                            <span class="w-8 h-0.5 bg-brand-green"></span>
+                            <span>Estimate Your Return</span>
+                        </div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-black mb-5">
+                            Interactive Project Return Calculator
+                        </h2>
+                        <p class="text-gray-600 text-base leading-relaxed mb-6">
+                            Use the slider to estimate your potential return based on our standard <strong>20% target interest</strong> over an approximate <strong>5-month</strong> ground-mounted solar execution cycle.
+                        </p>
+                        <div class="space-y-3 text-sm text-gray-700">
+                            <div class="flex items-center space-x-3">
+                                <span class="w-6 h-6 rounded-full bg-brand-green/15 text-brand-emerald flex items-center justify-center font-bold text-xs">✓</span>
+                                <span>Tied to specific awarded solar contracts</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="w-6 h-6 rounded-full bg-brand-green/15 text-brand-emerald flex items-center justify-center font-bold text-xs">✓</span>
+                                <span>Transparent site progress updates</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="w-6 h-6 rounded-full bg-brand-green/15 text-brand-emerald flex items-center justify-center font-bold text-xs">✓</span>
+                                <span>Formal agreement &amp; due diligence</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Calculator Card -->
+                    <div class="lg:col-span-7 reveal reveal-delay-1">
+                        <div class="bg-brand-black text-white rounded-3xl p-8 sm:p-10 shadow-2xl border border-brand-green/30">
+                            <div class="mb-8">
+                                <div class="flex justify-between items-end mb-4">
+                                    <label for="investAmount" class="text-xs uppercase tracking-widest text-gray-400 font-semibold">Investment Amount (INR)</label>
+                                    <span id="amountDisplay" class="font-display text-3xl sm:text-4xl font-bold text-white">₹10,00,000</span>
+                                </div>
+                                <input id="investAmount" type="range" min="100000" max="10000000" step="100000" value="1000000" class="invest-slider">
+                                <div class="flex justify-between text-xs text-gray-500 mt-2">
+                                    <span>₹1 Lakh</span>
+                                    <span>₹50 Lakhs</span>
+                                    <span>₹1 Crore</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                                <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                                    <p class="text-xs text-gray-400 uppercase tracking-wider mb-1">Principal</p>
+                                    <p id="principalOutput" class="font-display text-xl sm:text-2xl font-bold text-white">₹10,00,000</p>
+                                </div>
+                                <div class="bg-brand-green/10 border border-brand-green/30 rounded-2xl p-5">
+                                    <p class="text-xs text-brand-green uppercase tracking-wider mb-1">Target Return (20%)</p>
+                                    <p id="returnOutput" class="font-display text-xl sm:text-2xl font-bold text-brand-green">+₹2,00,000</p>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                                    <p class="text-xs text-gray-400 uppercase tracking-wider mb-1">Total Payout (~5 Mo)</p>
+                                    <p id="totalOutput" class="font-display text-xl sm:text-2xl font-bold text-white">₹12,00,000</p>
+                                </div>
+                            </div>
+
+                            <p class="text-[11px] text-gray-500 leading-relaxed">
+                                *Disclaimer: Figures shown are illustrative projections based on a 20% target return over an approximate 5-month project completion cycle. Actual terms are governed by the executed project-specific agreement.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW CO-INVESTMENT WORKS -->
+        <section class="py-20 lg:py-24 bg-white border-t border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <span class="text-brand-emerald font-bold text-xs uppercase tracking-widest">Simple Process</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-black mt-2">How Co-Investment Works</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                    <div class="bg-brand-light p-8 rounded-3xl border border-gray-200 hover:border-brand-green transition-all duration-300 reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-black text-brand-green font-display font-bold text-xl flex items-center justify-center mb-6">01</div>
+                        <h3 class="font-display text-xl font-bold text-brand-black mb-2">Choose a Project</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Review our active awarded solar tenders and select a specific project slot.</p>
+                    </div>
+                    <div class="bg-brand-light p-8 rounded-3xl border border-gray-200 hover:border-brand-green transition-all duration-300 reveal reveal-delay-1">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-black text-brand-green font-display font-bold text-xl flex items-center justify-center mb-6">02</div>
+                        <h3 class="font-display text-xl font-bold text-brand-black mb-2">Agreement &amp; Terms</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Complete due diligence, review PO documentation, and execute a formal agreement.</p>
+                    </div>
+                    <div class="bg-brand-light p-8 rounded-3xl border border-gray-200 hover:border-brand-green transition-all duration-300 reveal reveal-delay-2">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-black text-brand-green font-display font-bold text-xl flex items-center justify-center mb-6">03</div>
+                        <h3 class="font-display text-xl font-bold text-brand-black mb-2">~5-Month Execution</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Our field teams execute piling, MMS, electrical works, and commissioning with live updates.</p>
+                    </div>
+                    <div class="bg-brand-light p-8 rounded-3xl border border-gray-200 hover:border-brand-green transition-all duration-300 reveal reveal-delay-3">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-black text-brand-green font-display font-bold text-xl flex items-center justify-center mb-6">04</div>
+                        <h3 class="font-display text-xl font-bold text-brand-black mb-2">Completion &amp; Payout</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Upon project completion and handover, capital plus targeted returns are settled transparently.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED ACTIVE PORTFOLIO BANNER -->
+        <section class="py-16 bg-brand-black text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-gradient-to-r from-brand-dark to-[#11241B] border border-brand-green/30 rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8 reveal">
+                    <div>
+                        <span class="inline-block bg-brand-green/15 text-brand-green text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3">Active Portfolio</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+                            10.018 MWac RCCL Solar Projects Now Active
+                        </h3>
+                        <p class="text-gray-300 text-sm sm:text-base max-w-2xl">
+                            Hullalli (6.5 MWac) &amp; Chandahalli (3.518 MWac) sites have commenced execution under Ramalingam Construction Company (P) Ltd.
+                        </p>
+                    </div>
+                    <a href="projects.html" class="flex-shrink-0 bg-white/10 hover:bg-brand-green hover:text-brand-black text-white border border-white/20 hover:border-brand-green font-bold px-7 py-3.5 rounded-full transition-all duration-300">
+                        View All Projects &rarr;
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIRECT INVESTMENT INQUIRY FORM -->
+        <section id="inquiry-form" class="py-20 lg:py-28 bg-brand-light">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 reveal">
+                    <span class="text-brand-emerald font-bold text-xs uppercase tracking-widest">Get Started</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-black mt-2 mb-3">Request Investment Details</h2>
+                    <p class="text-gray-600 text-base">Submit your inquiry below and our leadership team will reach out with active project documentation.</p>
+                </div>
+
+                <form id="investInquiryForm" class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-gray-200 space-y-6 reveal reveal-delay-1">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">Full Name *</label>
+                            <input type="text" id="fullName" required placeholder="Your full name"
+                                   class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition-all text-sm">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">Phone Number *</label>
+                            <input type="tel" id="phone" required placeholder="+91 98765 43210"
+                                   class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition-all text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="email" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">Email Address *</label>
+                            <input type="email" id="email" required placeholder="you@example.com"
+                                   class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition-all text-sm">
+                        </div>
+                        <div>
+                            <label for="range" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">Estimated Ticket Size</label>
+                            <select id="range" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition-all text-sm bg-white">
+                                <option>₹1 Lakh – ₹5 Lakhs</option>
+                                <option selected>₹5 Lakhs – ₹25 Lakhs</option>
+                                <option>₹25 Lakhs – ₹50 Lakhs</option>
+                                <option>₹50 Lakhs – ₹1 Crore+</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">Message / Questions</label>
+                        <textarea id="message" rows="4" placeholder="Tell us which project or timeline you are interested in..."
+                                  class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 outline-none transition-all text-sm resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-green hover:bg-brand-emerald text-brand-black font-bold py-4 rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(34,197,94,0.3)] hover:shadow-[0_0_30px_rgba(34,197,94,0.55)]">
+                        Submit Investment Inquiry
+                    </button>
+
+                    <!-- Inline Confirmation Message -->
+                    <div id="formSuccess" class="hidden bg-brand-green/10 border border-brand-green text-brand-emerald rounded-xl p-4 text-sm font-medium text-center">
+                        Thank you! Your investment inquiry has been noted. You can also reach us directly at <a href="tel:+919535325933" class="underline font-bold">+91 9535325933</a> or <a href="mailto:contact@sukargreenenergy.com" class="underline font-bold">contact@sukargreenenergy.com</a>.
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- OVERSIZED ANIMATED TEXT MARQUEE (Matching index.html) -->
+        <section class="marquee-section" aria-hidden="true">
+            <div class="marquee-track">
+                <span class="marquee-item">SUKAR GREEN ENERGY &nbsp;&bull;&nbsp;</span>
+                <span class="marquee-item">SUKAR GREEN ENERGY &nbsp;&bull;&nbsp;</span>
+                <span class="marquee-item">SUKAR GREEN ENERGY &nbsp;&bull;&nbsp;</span>
+                <span class="marquee-item">SUKAR GREEN ENERGY &nbsp;&bull;&nbsp;</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER (Matching index.html) -->
+    <footer class="bg-brand-black text-white pt-16 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+                <div class="lg:col-span-2">
+                    <img src="sukar_new_white_bg.png" alt="SUKAR GREEN ENERGY" class="h-12 w-auto object-contain rounded mb-4"
+                         onerror="this.onerror=null; this.src='https://placehold.co/200x48/070B09/22C55E?text=SUKAR';">
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm mb-6">
+                        Your trusted partner for specialized contracting and execution in renewable energy projects across India.
+                    </p>
+                    <a href="contact.html" class="inline-flex items-center text-brand-green hover:text-white font-semibold text-sm transition-colors">
+                        Start a Conversation &rarr;
+                    </a>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-4">Company</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="index.html" class="hover:text-brand-green transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-brand-green transition-colors">Why Sukar Energy</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-green transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-4">What We Do</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="services.html" class="hover:text-brand-green transition-colors">Services</a></li>
+                        <li><a href="projects.html" class="hover:text-brand-green transition-colors">Projects</a></li>
+                        <li><a href="invest.html" class="hover:text-brand-green transition-colors">Invest</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-4">Contact</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="mailto:contact@sukargreenenergy.com" class="hover:text-brand-green transition-colors break-all">contact@sukargreenenergy.com</a></li>
+                        <li><a href="tel:+919535325933" class="hover:text-brand-green transition-colors">+91 9535325933</a></li>
+                        <li class="leading-relaxed">#541, Ward 6, Siruguppa,<br>Bellary, KA, India</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <div class="flex items-center space-x-3">
+                    <img src="sukar_new_icon.png" alt="SK" class="w-6 h-6 object-contain rounded">
+                    <span>&copy; <span class="current-year"></span> SUKAR GREEN ENERGY. All Rights Reserved.</span>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+                    <a href="cookie-policy.html" class="hover:text-brand-green transition-colors">Cookie Policy</a>
+                    <a href="terms-and-conditions.html" class="hover:text-brand-green transition-colors">Terms & Conditions</a>
+                    <a href="privacy-policy.html" class="hover:text-brand-green transition-colors">Privacy Policy</a>
+                    <a href="contact.html" class="hover:text-brand-green transition-colors">Sitemap</a>
+                </div>
+
+                <div>
+                    Designed by <a href="https://nehkarsolutions.com" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-brand-green font-semibold transition-colors">Nehkar Solutions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Preloader Fade Out
+            const preloader = document.getElementById('preloader');
+            window.addEventListener('load', () => {
+                setTimeout(() => preloader.classList.add('hidden-loader'), 350);
+            });
+            setTimeout(() => preloader.classList.add('hidden-loader'), 1100);
+
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-button');
+            const closeMenuBtn = document.getElementById('close-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('translate-x-full'));
+            closeMenuBtn.addEventListener('click', () => mobileMenu.classList.add('translate-x-full'));
+
+            // Dynamic Current Year
+            document.querySelectorAll('.current-year').forEach(el => {
+                el.textContent = new Date().getFullYear();
+            });
+
+            // Sticky Glass Header on Scroll
+            const header = document.getElementById('main-header');
+            const handleScroll = () => {
+                if (window.scrollY > 40) {
+                    header.classList.remove('bg-transparent', 'py-4');
+                    header.classList.add('bg-brand-black/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10', 'py-2.5');
+                } else {
+                    header.classList.add('bg-transparent', 'py-4');
+                    header.classList.remove('bg-brand-black/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10', 'py-2.5');
+                }
+            };
+            window.addEventListener('scroll', handleScroll);
+            handleScroll();
+
+            // Scroll Reveal Observer
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Interactive Investment Return Calculator (INR Formatting)
+            const slider = document.getElementById('investAmount');
+            const amountDisplay = document.getElementById('amountDisplay');
+            const principalOutput = document.getElementById('principalOutput');
+            const returnOutput = document.getElementById('returnOutput');
+            const totalOutput = document.getElementById('totalOutput');
+
+            const formatINR = (num) => '₹' + num.toLocaleString('en-IN');
+
+            const updateCalculator = () => {
+                const principal = parseInt(slider.value, 10);
+                const projectedReturn = Math.round(principal * 0.20);
+                const total = principal + projectedReturn;
+
+                amountDisplay.textContent = formatINR(principal);
+                principalOutput.textContent = formatINR(principal);
+                returnOutput.textContent = '+' + formatINR(projectedReturn);
+                totalOutput.textContent = formatINR(total);
+            };
+
+            slider.addEventListener('input', updateCalculator);
+            updateCalculator();
+
+            // Inline Inquiry Form Submission (No browser alert)
+            const form = document.getElementById('investInquiryForm');
+            const formSuccess = document.getElementById('formSuccess');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formSuccess.classList.remove('hidden');
+                form.reset();
+                updateCalculator();
+            });
+        });
+    </script>
+    <script src="cookie-consent.js" defer></script>
+</body>
+</html>
