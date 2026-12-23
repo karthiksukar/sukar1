@@ -3,605 +3,524 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SUKAR GREEN ENERGY | Your Partner in Renewable Solutions</title>
-    
+    <title>About Us | SUKAR GREEN ENERGY</title>
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://sukargreenenergy.com/about-us" />
+
+    <!-- Favicon using your new SK Icon -->
+    <link rel="icon" type="image/png" href="sukar_new_icon.png">
+
+    <!-- Organization Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Sukar Green Energy",
+      "url": "https://sukargreenenergy.com",
+      "logo": "https://sukargreenenergy.com/sukar_new_icon.png"
+    }
+    </script>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Canonical URL -->
-<link rel="canonical" href="https://sukargreenenergy.com" />
-
-<!-- Organization Schema -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Sukar Green Energy",
-  "url": "https://sukargreenenergy.com",
-  "logo": "https://sukargreenenergy.com/favicon.png"
-}
-</script>
-
-<!-- Favicon -->
-<link rel="icon" type="image/png" href="favicon.png">
-    
-    <!-- Google Fonts: Lora -->
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
-    <!-- Custom Tailwind Config & Styles -->
+    <!-- Tailwind Custom Configuration matching index.html -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        'primary': '#0A1931', // Deep Navy (Original)
-                        'secondary': '#F8F8F8', // Off-White (Original)
-                        'accent': '#D4AF37', // Rich Gold (Original)
-                        'text-dark': '#333333', // Dark Gray
-                        'text-light': '#F8F8F8',
-                        'success': '#2E7D32', // Muted Green
-                        'light-green': '#84CC16', // A vibrant, light green for buttons
+                        'brand-black': '#070B09',
+                        'brand-dark': '#0E1512',
+                        'brand-green': '#22C55E',
+                        'brand-emerald': '#16A34A',
+                        'brand-light': '#F4F7F5',
                     },
                     fontFamily: {
-                        'heading': ['Lora', 'Georgia', 'serif'],
-                        'body': ['Lora', 'Georgia', 'serif'],
+                        'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'display': ['"Space Grotesk"', 'sans-serif'],
                     },
                     animation: {
-                        'spin-slow': 'spin 25s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { filter: 'drop-shadow(0 0 8px rgba(34, 197, 94, 0.4))' },
+                            '50%': { filter: 'drop-shadow(0 0 22px rgba(34, 197, 94, 0.85))' },
+                        }
                     }
                 }
             }
         }
     </script>
- <style>
-    body {
-        background-color: #F8F8F8;
-        color: #333333;
-        font-family: 'Lora', 'Georgia', serif;
-        font-weight: 400;
-    }
-    h1, h2, h3, h4, h5, h6 {
-        font-family: 'Lora', 'Georgia', serif;
-        font-weight: 700;
-        color: #0A1931;
-    }
-    .nav-link.active {
-        color: #2E7D32;
-        position: relative;
-    }
-    .nav-link.active::after {
-        content: '';
-        position: absolute;
-        bottom: -4px;
-        left: 0;
-        width: 100%;
-        height: 2px;
-        background-color: #2E7D32;
-    }
 
-    #hero-section::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 200px; 
-        background: linear-gradient(to bottom, rgba(10, 25, 49, 0.6), transparent);
-        z-index: 1;
-        transition: opacity 0.5s ease-in-out;
-        pointer-events: none;
-    }
-    #hero-section.scrolled::before {
-        opacity: 0;
-    }
+    <style>
+        body {
+            background-color: #F4F7F5;
+            color: #1F2937;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
 
-    .nav-link-mobile.active {
-        color: #84CC16 !important;
-    }
+        .sukar-highlight {
+            background: linear-gradient(120deg, #22C55E 0%, #4ADE80 50%, #16A34A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(34, 197, 94, 0.25);
+        }
 
-    /* Scroll animations */
-    .section-hidden {
-        opacity: 0;
-        transform: translateY(50px);
-        transition: opacity 1.5s ease-out, transform 1.2s ease-out;
-    }
-    .section-visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.15s; }
+        .reveal-delay-2 { transition-delay: 0.3s; }
 
-    /* ✅ Consistent container padding fix */
-    .container {
-        padding-left: 1rem !important;  /* 16px */
-        padding-right: 1rem !important; /* 16px */
-        max-width: 1280px !important;
-    }
-</style>
+        /* Navigation active underline */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #22C55E;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link.active {
+            color: #22C55E;
+        }
 
+        /* Preloader */
+        #preloader {
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #preloader.hidden-loader {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070B09;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #22C55E;
+            border-radius: 4px;
+        }
+
+        /* Seamless Infinite Oversized Marquee (Matching index.html) */
+        .marquee-section {
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background-color: #0E1512;
+            position: relative;
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+            animation: marqueeScroll 32s linear infinite;
+        }
+        .marquee-item {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: 200px;
+            line-height: 0.78;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            color: rgba(34, 197, 94, 0.18);
+            padding-right: 0.35em;
+            user-select: none;
+            pointer-events: none;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        @media (max-width: 1024px) {
+            .marquee-section { height: 115px; }
+            .marquee-item { font-size: 140px; }
+        }
+        @media (max-width: 640px) {
+            .marquee-section { height: 75px; }
+            .marquee-item { font-size: 92px; }
+        }
+    </style>
 </head>
-<!-- CHANGE: Removed overflow classes from body -->
-<body class="bg-secondary font-body">
+<body class="antialiased selection:bg-brand-green selection:text-brand-black">
 
-    <!-- Page Wrapper for consistent overflow handling -->
-    <div class="relative w-full overflow-x-hidden">
-        <!-- Header -->
-        <header id="main-header" class="text-white absolute top-5 left-0 right-0 z-40 transition-all duration-300">
-            <div class="container mx-auto flex justify-between items-center p-4">
-                <!-- Logo -->
-                <a href="index.html" class="flex items-center z-50">
-                    <img src="sukarbackgroundremoved.webp" alt="SUKAR GREEN ENERGY Logo" class="h-10" style="height: 40px;" onerror="this.onerror=null; this.src='https://placehold.co/200x40/0A1931/FFFFFF?text=SUKAR+GREEN+ENERGY';">
+    <!-- Preloader with your new SK Icon -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-brand-black flex flex-col items-center justify-center">
+        <img src="sukar_new_icon.png" alt="SUKAR Icon" class="w-20 h-20 object-contain animate-pulse-glow mb-4 rounded-xl"
+             onerror="this.onerror=null; this.src='https://placehold.co/80x80/070B09/22C55E?text=SK';">
+        <p class="font-display text-white tracking-[0.3em] text-sm uppercase animate-pulse">
+            <span class="text-brand-green font-bold">SUKAR</span> Green Energy
+        </p>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <a href="index.html" class="flex items-center group focus:outline-none">
+                <img src="sukar_new_white_bg.png" alt="SUKAR GREEN ENERGY" 
+                     class="h-10 sm:h-12 w-auto object-contain rounded transition-transform duration-300 group-hover:scale-105"
+                     onerror="this.onerror=null; this.src='https://placehold.co/220x48/070B09/22C55E?text=SUKAR+GREEN+ENERGY';">
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="nav-link text-white/90 text-sm font-semibold tracking-wide uppercase transition-colors hover:text-brand-green">Home</a>
+                <a href="about.html" class="nav-link active text-white text-sm font-semibold tracking-wide uppercase transition-colors hover:text-brand-green">About Us</a>
+                <a href="services.html" class="nav-link text-white/90 text-sm font-semibold tracking-wide uppercase transition-colors hover:text-brand-green">Services</a>
+                <a href="projects.html" class="nav-link text-white/90 text-sm font-semibold tracking-wide uppercase transition-colors hover:text-brand-green">Projects</a>
+                <a href="invest.html" class="nav-link text-brand-green text-sm font-semibold tracking-wide uppercase transition-colors hover:text-white">Invest</a>
+                <a href="contact.html" class="bg-brand-green hover:bg-brand-emerald text-brand-black font-bold text-sm px-6 py-2.5 rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(34,197,94,0.3)] hover:shadow-[0_0_30px_rgba(34,197,94,0.6)] transform hover:-translate-y-0.5">
+                    Contact Us
                 </a>
-                
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center space-x-8">
-                    <a href="index.html" class="nav-link text-lg hover:text-success transition-colors duration-300">Home</a>
-                    <a href="about.html" class="nav-link text-lg hover:text-success transition-colors duration-300">About Us</a>
-                    <a href="services.html" class="nav-link text-lg hover:text-success transition-colors duration-300">Services</a>
-                    <a href="projects.html" class="nav-link text-lg hover:text-success transition-colors duration-300">Projects</a>
-                    <a href="contact.html" class="nav-link text-lg hover:text-success transition-colors duration-300">Contact</a>
-                </nav>
+            </nav>
 
-                <!-- Mobile Menu Button (Hamburger) -->
-                <div class="md:hidden">
-                    <button id="mobile-menu-button" class="p-2 z-50 relative">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
-                        </svg>
-                    </button>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors" aria-label="Open menu">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Fullscreen Drawer -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-brand-black/98 backdrop-blur-xl transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
+        <div class="flex justify-between items-center p-5 border-b border-white/10">
+            <img src="sukar_new_white_bg.png" alt="SUKAR GREEN ENERGY" class="h-10 w-auto object-contain rounded"
+                 onerror="this.onerror=null; this.src='https://placehold.co/180x40/070B09/22C55E?text=SUKAR';">
+            <button id="close-menu-button" class="p-2 text-white/80 hover:text-brand-green transition-colors" aria-label="Close menu">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <nav class="flex flex-col p-6 space-y-2 flex-grow">
+            <a href="index.html" class="text-white hover:text-brand-green text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">Home</a>
+            <a href="about.html" class="text-brand-green text-2xl font-display font-bold py-4 border-b border-white/10">About Us</a>
+            <a href="services.html" class="text-white hover:text-brand-green text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">Services</a>
+            <a href="projects.html" class="text-white hover:text-brand-green text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">Projects</a>
+            <a href="invest.html" class="text-brand-green hover:text-white text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">Partner &amp; Invest</a>
+            <a href="contact.html" class="mt-6 text-center bg-brand-green text-brand-black font-bold text-lg py-4 rounded-xl shadow-lg">Get in Touch</a>
+        </nav>
+        <div class="p-6 flex items-center space-x-3 border-t border-white/10">
+            <img src="sukar_new_icon.png" alt="SK" class="w-8 h-8 object-contain rounded">
+            <span class="text-white/50 text-sm">&copy; <span class="current-year"></span> Sukar Green Energy</span>
+        </div>
+    </div>
+
+    <main>
+        <!-- PAGE HERO BANNER -->
+        <section id="hero-section" class="relative bg-brand-black pt-36 pb-20 sm:pt-44 sm:pb-24 overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_center,rgba(34,197,94,0.16),transparent_65%)] pointer-events-none"></div>
+            <img src="sukar_new_icon.png" alt="" aria-hidden="true"
+                 class="absolute -right-16 -bottom-16 w-72 h-72 object-contain opacity-[0.06] pointer-events-none select-none">
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <div class="inline-flex items-center space-x-2 bg-white/5 border border-brand-green/30 px-4 py-1.5 rounded-full mb-6 reveal active">
+                    <img src="sukar_new_icon.png" alt="SK" class="w-5 h-5 object-contain rounded">
+                    <span class="text-brand-green text-xs font-bold uppercase tracking-widest">Who We Are</span>
+                </div>
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-5 reveal active reveal-delay-1">
+                    About <span class="sukar-highlight">SUKAR</span> Green Energy
+                </h1>
+                <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed reveal active reveal-delay-2">
+                    Driven by engineering precision, unwavering safety standards, and a mission to accelerate India's renewable energy transition.
+                </p>
+            </div>
+        </section>
+
+        <!-- OUR STORY & COMMITMENT SECTION -->
+        <section class="py-20 lg:py-28 bg-brand-light relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    
+                    <!-- Image Side -->
+                    <div class="lg:col-span-6 reveal">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl group">
+                            <img src="aboutus.webp" alt="Engineers planning on a construction site" 
+                                 class="w-full h-[380px] sm:h-[460px] object-cover transition-transform duration-700 group-hover:scale-105"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/700x500/0E1512/22C55E?text=Sukar+Team+On+Site';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-black/80 via-brand-black/20 to-transparent"></div>
+                            <div class="absolute bottom-6 left-6 right-6 flex items-center space-x-4 bg-brand-black/75 backdrop-blur-md border border-white/10 p-4 rounded-2xl">
+                                <img src="sukar_new_icon.png" alt="SK" class="w-12 h-12 object-contain rounded-lg bg-white/5 p-1.5 flex-shrink-0">
+                                <div>
+                                    <p class="font-display font-bold text-white text-base">Quality & Safety First</p>
+                                    <p class="text-xs text-brand-green font-medium">Twin pillars of every Sukar project</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Side -->
+                    <div class="lg:col-span-6 space-y-10 reveal reveal-delay-1">
+                        <div>
+                            <div class="inline-flex items-center space-x-2 text-brand-emerald font-bold text-xs uppercase tracking-widest mb-3">
+                                <span class="w-8 h-0.5 bg-brand-green"></span>
+                                <span>Our Story</span>
+                            </div>
+                            <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-black mb-4">
+                                Built for Reliability from Day One
+                            </h2>
+                            <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+                                <strong class="text-brand-black">Sukar Green Energy</strong> was founded with a clear goal: to become the most reliable and sought-after contractor in the solar and building construction sectors. As a focused and agile company, we bring energy, precision, and a modern approach to every project we undertake. Our early success is a testament to our skilled team and our commitment to excellence from day one.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-7 rounded-3xl border border-gray-200 shadow-sm">
+                            <h3 class="font-display text-2xl font-bold text-brand-black mb-3">
+                                Our Commitment to <span class="text-brand-emerald">Quality & Safety</span>
+                            </h3>
+                            <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                                At Sukar Green Energy, good quality and safety are the twin pillars of our operations. We believe that a successful project is not just one that is completed on time, but one that is built to last and ensures the well-being of everyone involved. We adhere to the strictest safety protocols and implement rigorous quality checks at every stage of our work.
+                            </p>
+                        </div>
+                    </div>
+
                 </div>
             </div>
-        </header>
-        
-        <!-- Mobile Menu (Full Screen Overlay) -->
-        <div id="mobile-menu" class="fixed inset-0 bg-primary z-50 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
-            <!-- Mobile Menu Header -->
-            <div class="flex justify-between items-center p-4 border-b border-gray-700 flex-shrink-0">
-                 <a href="index.html" class="flex items-center">
-                    <img src="sukarbackgroundremoved.webp" alt="SUKAR GREEN ENERGY Logo" class="h-10" onerror="this.onerror=null; this.src='https://placehold.co/200x40/0A1931/FFFFFF?text=SUKAR';">
-                </a>
-                <button id="close-menu-button" class="p-2 text-white">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
+        </section>
+
+        <!-- CORE VALUES PILLARS -->
+        <section class="py-16 sm:py-20 bg-brand-black text-white relative overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(34,197,94,0.12),transparent_50%)]"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <div class="bg-white/[0.03] border border-white/10 p-8 rounded-3xl reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-green/15 text-brand-green font-display font-bold text-xl flex items-center justify-center mb-5">01</div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">On-Time Execution</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Disciplined site planning and experienced field teams keep utility-scale solar milestones firmly on schedule.</p>
+                    </div>
+                    <div class="bg-white/[0.03] border border-white/10 p-8 rounded-3xl reveal reveal-delay-1">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-green/15 text-brand-green font-display font-bold text-xl flex items-center justify-center mb-5">02</div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Zero-Compromise HSE</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Strict health, safety, and environmental compliance protecting every worker, partner, and project site.</p>
+                    </div>
+                    <div class="bg-white/[0.03] border border-white/10 p-8 rounded-3xl reveal reveal-delay-2">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-green/15 text-brand-green font-display font-bold text-xl flex items-center justify-center mb-5">03</div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Precision Quality</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Multi-stage inspection checks across civil works and solar mounting structures built for decades of performance.</p>
+                    </div>
+                </div>
             </div>
-            <!-- Mobile Menu Links -->
-            <nav class="flex flex-col items-start w-full pt-8">
-                <a href="index.html" class="nav-link-mobile text-white text-2xl py-4 px-5 border-b border-gray-700 transition-colors duration-300 hover:bg-white/5 w-full text-left">Home</a>
-                <a href="about.html" class="nav-link-mobile text-white text-2xl py-4 px-5 border-b border-gray-700 transition-colors duration-300 hover:bg-white/5 w-full text-left">About Us</a>
-                <a href="services.html" class="nav-link-mobile text-white text-2xl py-4 px-5 border-b border-gray-700 transition-colors duration-300 hover:bg-white/5 w-full text-left">Services</a>
-                <a href="projects.html" class="nav-link-mobile text-white text-2xl py-4 px-5 border-b border-gray-700 transition-colors duration-300 hover:bg-white/5 w-full text-left">Projects</a>
-                <a href="contact.html" class="nav-link-mobile text-white text-2xl py-4 px-5 border-gray-700 transition-colors duration-300 hover:bg-white/5 w-full text-left border-b-0">Contact</a>
-            </nav>
-        </div>
+        </section>
 
+        <!-- TRACK RECORD & REACH -->
+        <section class="py-16 sm:py-20 bg-brand-light border-t border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="text-brand-emerald font-bold text-xs uppercase tracking-widest">Growing Footprint</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-black mt-2">
+                        Proven Execution Across India
+                    </h2>
+                    <p class="text-gray-600 text-sm sm:text-base mt-3">
+                        From commissioned plants in Dundanahalli and Jalgaon to our newly awarded 10+ MWac RCCL portfolio.
+                    </p>
+                </div>
 
-        <main>
-            <!-- Hero Section -->
-            <div id="hero-section" class="relative h-[90vh] flex items-center justify-center overflow-hidden bg-cover bg-center" style="background-image: url('solar image with evening sunlight.webp');">
-                <!-- Overlay -->
-                <div class="absolute inset-0 bg-primary opacity-75"></div>
-                
-                <!-- Content Container -->
-                <div class="container mx-auto relative z-10 text-center px-4">
-                    <h1 class="text-4xl md:text-6xl font-bold font-heading mb-6 leading-tight text-white">Unlocking Nature's Potential for a Sustainable Tomorrow</h1>
-                    <p class="text-lg md:text-xl mb-12 max-w-3xl mx-auto"></p>
-                    
-                    <!-- About Us Button -->
-                    <a href="#about-section" class="inline-flex items-center text-white hover:text-light-green transition-colors duration-300 group">
-                        <span class="text-lg font-medium mr-2">about us</span>
-                        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center reveal reveal-delay-1">
+                    <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-brand-emerald">10+ MW</p>
+                        <p class="text-xs sm:text-sm text-gray-600 font-medium mt-1">New RCCL Awarded</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-brand-black">7</p>
+                        <p class="text-xs sm:text-sm text-gray-600 font-medium mt-1">Completed / Commissioned</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-brand-emerald">3</p>
+                        <p class="text-xs sm:text-sm text-gray-600 font-medium mt-1">Active Solar Sites</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-brand-black">3 States</p>
+                        <p class="text-xs sm:text-sm text-gray-600 font-medium mt-1">KA, MH &amp; AP Presence</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA BANNER -->
+        <section class="bg-brand-dark py-16 border-t border-white/10">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">
+                    Ready to Build with <span class="text-brand-green">SUKAR</span>?
+                </h2>
+                <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+                    Partner with our team on your next ground-mounted solar project or explore co-investment opportunities.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="contact.html" class="w-full sm:w-auto inline-flex items-center justify-center bg-brand-green hover:bg-brand-emerald text-brand-black font-bold px-8 py-4 rounded-full transition-all duration-300 shadow-[0_0_25px_rgba(34,197,94,0.35)] transform hover:-translate-y-0.5">
+                        Contact Our Team
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
                         </svg>
+                    </a>
+                    <a href="invest.html" class="w-full sm:w-auto inline-flex items-center justify-center bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-8 py-4 rounded-full transition-all duration-300">
+                        Explore Investment Page
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- OVERSIZED ANIMATED TEXT MARQUEE (Matching index.html) -->
+        <section class="marquee-section" aria-hidden="true">
+            <div class="marquee-track">
+                <span class="marquee-item">SUKAR GREEN ENERGY &nbsp;&bull;&nbsp;</span>
+                <span class="marquee-item">SUKAR GREEN ENERGY &nbsp;&bull;&nbsp;</span>
+                <span class="marquee-item">SUKAR GREEN ENERGY &nbsp;&bull;&nbsp;</span>
+                <span class="marquee-item">SUKAR GREEN ENERGY &nbsp;&bull;&nbsp;</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER (Matching index.html) -->
+    <footer class="bg-brand-black text-white pt-16 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+                <div class="lg:col-span-2">
+                    <img src="sukar_new_white_bg.png" alt="SUKAR GREEN ENERGY" class="h-12 w-auto object-contain rounded mb-4"
+                         onerror="this.onerror=null; this.src='https://placehold.co/200x48/070B09/22C55E?text=SUKAR';">
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm mb-6">
+                        Your trusted partner for specialized contracting and execution in renewable energy projects across India.
+                    </p>
+                    <a href="contact.html" class="inline-flex items-center text-brand-green hover:text-white font-semibold text-sm transition-colors">
+                        Start a Conversation &rarr;
                     </a>
                 </div>
 
-                <!-- Scroll Down Button -->
-                <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10">
-                    <button id="scroll-down-btn" class="w-16 h-16 border-2 border-white rounded-full flex items-center justify-center hover:bg-light-green/10 transition-all duration-300 group">
-                        <svg class="w-6 h-6 text-success group-hover:text-light-green animate-bounce group-hover:animate-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                        </svg>
-                    </button>
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-4">Company</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="index.html" class="hover:text-brand-green transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-brand-green transition-colors">Why Sukar Energy</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-green transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-4">What We Do</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="services.html" class="hover:text-brand-green transition-colors">Services</a></li>
+                        <li><a href="projects.html" class="hover:text-brand-green transition-colors">Projects</a></li>
+                        <li><a href="invest.html" class="hover:text-brand-green transition-colors">Invest</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-4">Contact</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="mailto:contact@sukargreenenergy.com" class="hover:text-brand-green transition-colors break-all">contact@sukargreenenergy.com</a></li>
+                        <li><a href="tel:+919535325933" class="hover:text-brand-green transition-colors">+91 9535325933</a></li>
+                        <li class="leading-relaxed">#541, Ward 6, Siruguppa,<br>Bellary, KA, India</li>
+                    </ul>
                 </div>
             </div>
 
-            <!-- About Us Section -->
-            <div id="about-section" class="py-12 md:py-16 bg-secondary section-hidden">
-                <div class="container mx-auto px-4">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                        <!-- Image Section -->
-                        <div class="lg:col-span-5">
-                            <div class="flex gap-5">
-                                <!-- Column 1 -->
-                                <div class="w-1/2 flex items-center relative mt-8">
-                                    <img src="leaf-1.webp" alt="Leaf" class="absolute -top-12 left-1/2 -translate-x-1/2 w-16 z-10 animate-pulse">
-                                    <!-- Image with Hover Effect -->
-                                    <div class="relative group rounded-2xl overflow-hidden">
-                                        <img src="SOlar-Home.webp" alt="Sustainable Energy - Solar Solutions" class="rounded-2xl shadow-2xl w-full h-auto object-cover transition-transform duration-500 ease-in-out group-hover:scale-110 group-hover:rotate-[-3deg]">
-                                        <div class="absolute inset-0 bg-primary/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                                            <p class="text-white text-xl font-bold text-center px-2">ON TIME EXECUTION</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- Column 2 -->
-                                <div class="w-1/2 flex flex-col gap-5">
-                                    <!-- Image with Hover Effect -->
-                                    <div class="relative group rounded-2xl overflow-hidden">
-                                        <img src="safety.webp" alt="Safety First" class="rounded-2xl shadow-2xl w-full h-auto object-cover transition-transform duration-500 ease-in-out group-hover:scale-110">
-                                        <div class="absolute inset-0 bg-primary/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                                            <p class="text-white text-xl font-bold">SAFETY</p>
-                                        </div>
-                                    </div>
-                                    <!-- Image with Hover Effect -->
-                                    <div class="relative group rounded-2xl overflow-hidden">
-                                        <img src="Remove background project.webp" alt="Quality Commitment" class="rounded-2xl shadow-2xl w-full h-auto object-cover transition-transform duration-500 ease-in-out group-hover:scale-110">
-                                        <div class="absolute inset-0 bg-primary/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                                            <p class="text-white text-xl font-bold">QUALITY</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Text Section -->
-                        <div class="lg:col-span-7">
-                            <p class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">ABOUT US</p>
-                            <h2 class="text-3xl md:text-4xl font-bold mb-4 font-heading">The Sukar Advantage</h2>
-                            <p class="text-text-dark text-lg mb-6 leading-relaxed text-justify">
-                                As a newly started company, Sukar Green Energy brings a fresh and focused approach to the construction industry. We are a specialized contractor, providing expert services to EPCs and clients for ground-mounted solar farms and large-scale building projects. Our commitment is to deliver our portion of the work with exceptional quality, safety, and reliability.
-                            </p>
-                            <a href="about.html" class="inline-block bg-success text-white font-bold py-3 px-6 rounded-lg transition-all duration-300 ease-in-out transform hover:scale-105 hover:shadow-lg hover:bg-white hover:text-success border-2 border-transparent hover:border-success text-lg">Learn More</a>
-                        </div>
-                    </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <div class="flex items-center space-x-3">
+                    <img src="sukar_new_icon.png" alt="SK" class="w-6 h-6 object-contain rounded">
+                    <span>&copy; <span class="current-year"></span> SUKAR GREEN ENERGY. All Rights Reserved.</span>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+                    <a href="cookie-policy.html" class="hover:text-brand-green transition-colors">Cookie Policy</a>
+                    <a href="terms-and-conditions.html" class="hover:text-brand-green transition-colors">Terms & Conditions</a>
+                    <a href="privacy-policy.html" class="hover:text-brand-green transition-colors">Privacy Policy</a>
+                    <a href="contact.html" class="hover:text-brand-green transition-colors">Sitemap</a>
+                </div>
+
+                <div>
+                    Designed by <a href="https://nehkarsolutions.com" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-brand-green font-semibold transition-colors">Nehkar Solutions</a>
                 </div>
             </div>
-            <!-- END of About Us Section -->
+        </div>
+    </footer>
 
-            <!-- Key Statistics Block -->
-            <div class="bg-primary text-white py-16 md:py-20 section-hidden">
-                <div class="container mx-auto px-4">
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                        <div>
-                            <span class="stat-number text-4xl md:text-5xl font-bold font-heading text-light-green" data-target="1">0</span>
-                            <p class="mt-2 text-lg">Years in Green Energy</p>
-                        </div>
-                        <div>
-                            <span class="stat-number text-4xl md:text-5xl font-bold font-heading text-light-green" data-target="3">0</span>
-                            <p class="mt-2 text-lg">Projects Commissioned</p>
-                        </div>
-                        <div>
-                            <span class="stat-number text-4xl md:text-5xl font-bold font-heading text-light-green" data-target="25">0</span>
-                            <p class="mt-2 text-lg">Megawatts Installed</p>
-                        </div>
-                        <div>
-                            <span class="stat-number text-4xl md:text-5xl font-bold font-heading text-light-green" data-target="100">0</span>
-                            <p class="mt-2 text-lg">Partner Satisfaction(%)</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Services Overview -->
-            <div class="relative overflow-hidden bg-secondary py-16 md:py-24 section-hidden">
-                <!-- Decorative Suns -->
-                <div class="absolute inset-0 z-0">
-                    <div class="absolute -top-8 -left-12 w-48 h-48 text-yellow-300 opacity-20 animate-spin-slow">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="0.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
-                    </div>
-                    <div class="absolute -bottom-16 -right-12 w-64 h-64 text-yellow-300 opacity-20 animate-spin-slow" style="animation-direction: reverse;">
-                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="0.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
-                    </div>
-                     <div class="absolute top-1/2 left-1/4 w-24 h-24 text-yellow-300 opacity-10 animate-pulse">
-                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="0.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
-                    </div>
-                </div>
-
-                <div class="container mx-auto px-4 text-center relative z-10">
-                    <h2 class="text-3xl md:text-4xl font-bold mb-12">Our Core Capability</h2>
-                    <div class="flex justify-center">
-                        <div class="flex flex-col items-center max-w-md bg-white/50 backdrop-blur-sm p-8 rounded-2xl shadow-lg">
-                            <div class="bg-success/10 p-6 rounded-full mb-4">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                                </svg>
-                            </div>
-                            <h3 class="text-2xl font-bold mb-2">Ground-Mounted Solar Works</h3>
-                            <p class="text-text-dark">Providing specialized contracting services for utility-scale solar power plants.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- END OF MODIFIED SECTION -->
-
-            <!-- Combined Projects & CTA Section -->
-            <div class="relative py-16 md:py-24 bg-cover bg-center section-hidden" style="background-image: url('home-nature-image.webp');">
-                <div class="absolute inset-0 bg-primary opacity-75"></div>
-                <div class="container mx-auto px-4 relative z-10 text-center">
-                    
-                    <!-- Projects Content -->
-                    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-white">Our Recent Work</h2>
-                    <div class="grid md:grid-cols-2 gap-8 justify-center text-left">
-                        <!-- Project Card 1 -->
-                        <div class="bg-white/25 backdrop-blur-md rounded-lg shadow-lg overflow-hidden group transform hover:-translate-y-2 transition-transform duration-300">
-                            <img src="solarpartdarkimage.webp" alt="Utility-Scale Solar Farm" class="w-full h-64 object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
-                            <div class="p-6 text-white">
-                                <h3 class="text-2xl font-bold mb-2">Utility-Scale Solar Farm</h3>
-                                <p class="mb-4 opacity-80">Ground-Mounted Solar</p>
-                                <a href="projects.html" class="text-light-green font-bold hover:underline">View Details &rarr;</a>
-                            </div>
-                        </div>
-                        <!-- Project Card 2 -->
-                        <div class="bg-white/25 backdrop-blur-md rounded-lg shadow-lg overflow-hidden group transform hover:-translate-y-2 transition-transform duration-300">
-                            <img src="solardarktheme3.webp" alt="Industrial Solar Project" class="w-full h-64 object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
-                            <div class="p-6 text-white">
-                                <h3 class="text-2xl font-bold mb-2">Industrial Energy Project</h3>
-                                <p class="mb-4 opacity-80">EPC Services</p>
-                                <a href="projects.html" class="text-light-green font-bold hover:underline">View Details &rarr;</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- CTA Content -->
-                    <div class="mt-16">
-                        <h2 class="text-3xl md:text-4xl font-bold font-heading mb-4 text-white">Looking for a Reliable Energy Partner?</h2>
-                        <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto text-white">Let's collaborate on your next project. Contact us to discuss your specific requirements.</p>
-                        <a href="contact.html" class="text-lg inline-flex items-center group bg-white text-success border-2 border-success font-bold py-3 px-6 rounded-lg transition-all duration-300 ease-in-out hover:bg-success hover:text-white hover:shadow-lg">
-                            Contact Us Today
-                            <svg class="w-4 h-4 ml-2 transform transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
-        </main>
-
-        <!-- Footer -->
-        <footer class="bg-primary text-white pt-16 pb-8">
-            <div class="container mx-auto px-4">
-                <!-- Top Section with Links -->
-                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 mb-8 text-white">
-                    <!-- Column 1: Get in Touch -->
-                    <div class="lg:col-span-2">
-                        <p class="text-text-light/80 max-w-md mb-6">Your trusted partner for specialized work in renewable energy projects.</p>
-                         <a href="contact.html" class="inline-flex items-center text-white hover:text-light-green transition-colors duration-300 group">
-                            <span class="text-lg font-medium mr-2">Get in touch</span>
-                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                        </a>
-                    </div>
-                    <!-- Column 2: About -->
-                    <div>
-                        <h4 class="text-xl font-bold font-heading mb-4 uppercase text-success">About</h4>
-                        <ul class="space-y-2 text-text-light/80">
-                            <li><a href="index.html" class="hover:text-success transition-colors">Home</a></li>
-                            <li><a href="about.html" class="hover:text-success transition-colors">Why Sukar Energy</a></li>
-                            <li><a href="contact.html" class="hover:text-success transition-colors">Contact</a></li>
-                        </ul>
-                    </div>
-                    <!-- Column 3: What We Do -->
-                    <div>
-                        <h4 class="text-xl font-bold font-heading mb-4 uppercase text-success">What We Do</h4>
-                        <ul class="space-y-2 text-text-light/80">
-                            <li><a href="services.html" class="hover:text-success transition-colors">Services</a></li>
-                            <li><a href="projects.html" class="hover:text-success transition-colors">Projects</a></li>
-                             <li><a href="about.html" class="hover:text-success transition-colors">About Us</a></li>
-                        </ul>
-                    </div>
-                    <!-- Column 4: Contact Details -->
-                    <div>
-                        <h4 class="text-xl font-bold font-heading mb-4 uppercase text-success">Contact Details</h4>
-                        <ul class="space-y-2 text-text-light/80">
-                            <li><a href="mailto:contact@sukargreenenergy.com" class="hover:text-success transition-colors">contact@sukargreenenergy.com</a></li>
-                            <li><a href="tel:+919535325933" class="hover:text-success transition-colors">+91 9535325933</a></li>
-                            <li>#541, Ward 6, Siruguppa,<br>Bellary, KA, India</li>
-                        </ul>
-                    </div>
-                </div>
-        
-                <!-- Border -->
-                <div class="border-t border-gray-700 mt-8"></div>
-
-                <!-- DESKTOP FOOTER (from index.html) -->
-                <div class="hidden md:flex pt-6 justify-between items-center text-sm text-text-light/80">
-                    <!-- Desktop: Logo & Copyright -->
-                    <div class="flex items-center">
-                        <img src="sukarbackgroundremoved.webp" alt="SUKAR GREEN ENERGY Logo" class="h-8 mr-4" onerror="this.onerror=null; this.src='https://placehold.co/100x32/0A1931/FFFFFF?text=SUKAR';">
-                        <span>&copy; <span class="current-year"></span> SUKAR GREEN ENERGY. All Rights Reserved.</span>
-                    </div>
-                    <!-- Legal Links -->
-                    <!-- FIX: Corrected hrefs to link to the policy pages -->
-                    <div class="flex flex-wrap justify-center items-center text-center gap-x-4 gap-y-2">
-                        <a href="cookie-policy.html" class="hover:text-success transition-colors">Cookie Policy</a>
-                        <a href="terms-and-conditions.html" class="hover:text-success transition-colors">Terms and Conditions</a>
-                        <a href="privacy-policy.html" class="hover:text-success transition-colors">Privacy Policy</a>
-                        <a href="contact.html" class="hover:text-success transition-colors">Sitemap</a>
-                    </div>
-                    <!-- Designer Credit -->
-                    <div>
-                         <p class="designer-credit">
-                            Designed by <a href="https://nehkarsolutions.com" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-light-green transition-colors">Nehkar Solutions</a>
-                        </p>
-                    </div>
-                </div>
-        
-                <!-- MOBILE FOOTER (from index_desktop.html) -->
-                <div class="block md:hidden pt-8 text-sm text-text-light/80">
-                    <div class="flex flex-col gap-y-6">
-                        <!-- Top Row: Legal Links -->
-                         <!-- FIX: Corrected hrefs to link to the policy pages -->
-                        <div class="flex flex-nowrap justify-start gap-x-4 text-left text-xs">
-                            <a href="cookie-policy.html" class="hover:text-success transition-colors whitespace-nowrap">Cookie Policy</a>
-                            <a href="terms-and-conditions.html" class="hover:text-success transition-colors whitespace-nowrap">Terms & Conditions</a>
-                            <a href="privacy-policy.html" class="hover:text-success transition-colors whitespace-nowrap">Privacy Policy</a>
-                        </div>
-        
-                        <!-- Middle Row: Sitemap & Copyright -->
-                        <div class="flex flex-nowrap justify-start items-center gap-x-3 text-left text-xs">
-                            <a href="contact.html" class="hover:text-success transition-colors">Sitemap</a>
-                            <span>&copy; <span class="current-year"></span> SUKAR GREEN ENERGY. All Rights Reserved.</span>
-                        </div>
-        
-                        <!-- Bottom Row: Logo & Designer -->
-                        <div class="flex justify-between items-center w-full pt-4">
-                            <!-- Logo -->
-                            <a href="index.html">
-                                 <img src="sukarbackgroundremoved.webp" alt="SUKAR GREEN ENERGY Logo" class="h-8" onerror="this.onerror=null; this.src='https://placehold.co/100x32/0A1931/FFFFFF?text=SUKAR';">
-                            </a>
-                            <!-- Designer Credit -->
-                            <p class="text-right">
-                                Designed by <a href="https://nehkarsolutions.com" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-light-green transition-colors">Nehkar Solutions</a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-        
-            </div>
-        </footer>
-    </div>
-
-
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // --- Mobile Menu Toggle ---
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const closeMenuButton = document.getElementById('close-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.remove('translate-x-full');
-        });
-
-        closeMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.add('translate-x-full');
-        });
-
-        // --- Active Nav Link ---
-        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-        const mainHeaderLinks = document.querySelectorAll('.nav-link');
-        const mobileNavLinks = document.querySelectorAll('.nav-link-mobile');
-
-        const setActiveLink = (links) => {
-            links.forEach(link => {
-                const linkPage = link.getAttribute('href');
-                if (linkPage === currentPage || (currentPage === '' && linkPage === 'index.html')) {
-                    link.classList.add('active');
-                }
-            });
-        }
-        
-        setActiveLink(mainHeaderLinks);
-        setActiveLink(mobileNavLinks);
-
-
-        // --- Footer Current Year ---
-        document.querySelectorAll('.current-year').forEach(span => {
-            span.textContent = new Date().getFullYear();
-        });
-
-        // --- Animated Counters ---
-        const statNumbers = document.querySelectorAll('.stat-number');
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const target = +el.dataset.target;
-                    const duration = 2000;
-                    let current = 0;
-                    const stepTime = Math.max(1, Math.abs(Math.floor(duration / target)));
-                    
-                    const timer = setInterval(() => {
-                        const increment = Math.ceil(target / (duration / stepTime));
-                        current += increment;
-                        if (current >= target) {
-                            clearInterval(timer);
-                            el.textContent = target.toLocaleString();
-                        } else {
-                            el.textContent = current.toLocaleString();
-                        }
-                    }, stepTime);
-                    observer.unobserve(el);
-                }
-            });
-        }, { threshold: 0.5 });
-        statNumbers.forEach(num => observer.observe(num));
-
-        // --- Smooth Scroll for Buttons ---
-        const scrollDownBtn = document.getElementById('scroll-down-btn');
-        const aboutUsBtn = document.querySelector('a[href="#about-section"]');
-        
-        function smoothScrollToSection(targetId) {
-            const targetSection = document.getElementById(targetId);
-            if (targetSection) {
-                targetSection.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        }
-
-        if (scrollDownBtn) {
-            scrollDownBtn.addEventListener('click', () => {
-                smoothScrollToSection('about-section');
-            });
-        }
-
-        if (aboutUsBtn) {
-            aboutUsBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                smoothScrollToSection('about-section');
-            });
-        }
-
-        // --- Dynamic Header & Overlay on Scroll ---
-        const header = document.getElementById('main-header');
-        const heroSection = document.getElementById('hero-section');
-        const scrollThreshold = 50; 
-
-        function handleScroll() {
-            if (window.scrollY >= scrollThreshold) {
-                header.classList.remove('absolute', 'top-5');
-                header.classList.add('fixed', 'top-0', 'bg-primary/95', 'backdrop-blur-sm', 'shadow-lg');
-                if (heroSection) {
-                    heroSection.classList.add('scrolled');
-                }
-            } else {
-                header.classList.remove('fixed', 'top-0', 'bg-primary/95', 'backdrop-blur-sm', 'shadow-lg');
-                header.classList.add('absolute', 'top-5');
-                if (heroSection) {
-                    heroSection.classList.remove('scrolled');
-                }
-            }
-        }
-
-        window.addEventListener('scroll', handleScroll);
-        handleScroll();
-    });
-    </script>
-    
-    <!-- Script for scroll-driven animations -->
+    <!-- JAVASCRIPT -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const sections = document.querySelectorAll('.section-hidden');
+            // Preloader Fade Out
+            const preloader = document.getElementById('preloader');
+            window.addEventListener('load', () => {
+                setTimeout(() => preloader.classList.add('hidden-loader'), 350);
+            });
+            setTimeout(() => preloader.classList.add('hidden-loader'), 1100);
 
-            const observer = new IntersectionObserver((entries) => {
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-button');
+            const closeMenuBtn = document.getElementById('close-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('translate-x-full'));
+            closeMenuBtn.addEventListener('click', () => mobileMenu.classList.add('translate-x-full'));
+
+            // Dynamic Current Year
+            document.querySelectorAll('.current-year').forEach(el => {
+                el.textContent = new Date().getFullYear();
+            });
+
+            // Sticky Glass Header on Scroll
+            const header = document.getElementById('main-header');
+            const handleScroll = () => {
+                if (window.scrollY > 40) {
+                    header.classList.remove('bg-transparent', 'py-4');
+                    header.classList.add('bg-brand-black/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10', 'py-2.5');
+                } else {
+                    header.classList.add('bg-transparent', 'py-4');
+                    header.classList.remove('bg-brand-black/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10', 'py-2.5');
+                }
+            };
+            window.addEventListener('scroll', handleScroll);
+            handleScroll();
+
+            // Scroll Reveal Observer
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        entry.target.classList.add('section-visible');
-                        // Optional: stop observing once the element is visible
+                        entry.target.classList.add('active');
                         observer.unobserve(entry.target);
                     }
                 });
-            }, {
-                rootMargin: '0px',
-                threshold: 0.1 // Trigger when 10% of the element is visible
-            });
+            }, { threshold: 0.12 });
 
-            sections.forEach(section => {
-                observer.observe(section);
-            });
+            revealElements.forEach(el => revealObserver.observe(el));
         });
     </script>
     <script src="cookie-consent.js" defer></script>
