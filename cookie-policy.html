@@ -4,326 +4,473 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cookie Policy | SUKAR GREEN ENERGY</title>
-    
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://sukargreenenergy.com/cookie-policy" />
+
+    <!-- Favicon using your new SK Icon -->
+    <link rel="icon" type="image/png" href="sukar_new_icon.png">
+
+    <!-- Organization Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Sukar Green Energy",
+      "url": "https://sukargreenenergy.com",
+      "logo": "https://sukargreenenergy.com/sukar_new_icon.png"
+    }
+    </script>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-        <!-- Canonical URL -->
-<link rel="canonical" href="https://sukargreenenergy.com/cookie-policy" />
 
-<!-- Organization Schema -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Sukar Green Energy",
-  "url": "https://sukargreenenergy.com",
-  "logo": "https://sukargreenenergy.com/favicon.png"
-}
-</script>
-
-<!-- Favicon -->
-<link rel="icon" type="image/png" href="favicon.png">
-    
-    <!-- Google Fonts: Lora -->
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
-    <!-- Custom Tailwind Config & Styles -->
+    <!-- Tailwind Custom Configuration matching index.html -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        'primary': '#0A1931',
-                        'secondary': '#F8F8F8',
-                        'accent': '#D4AF37',
-                        'text-dark': '#333333',
-                        'text-light': '#F8F8F8',
-                        'success': '#2E7D32',
-                        'light-green': '#84CC16',
+                        'brand-black': '#070B09',
+                        'brand-dark': '#0E1512',
+                        'brand-green': '#22C55E',
+                        'brand-emerald': '#16A34A',
+                        'brand-light': '#F4F7F5',
                     },
                     fontFamily: {
-                        'heading': ['Lora', 'Georgia', 'serif'],
-                        'body': ['Lora', 'Georgia', 'serif'],
+                        'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'display': ['"Space Grotesk"', 'sans-serif'],
                     },
+                    animation: {
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { filter: 'drop-shadow(0 0 8px rgba(34, 197, 94, 0.4))' },
+                            '50%': { filter: 'drop-shadow(0 0 22px rgba(34, 197, 94, 0.85))' },
+                        }
+                    }
                 }
             }
         }
     </script>
-<style>
-    body {
-        background-color: #F8F8F8;
-        color: #333333;
-        font-family: 'Lora', 'Georgia', 'serif';
-        font-weight: 400;
-    }
-    h1, h2, h3, h4, h5, h6 {
-        font-family: 'Lora', 'Georgia', 'serif';
-        font-weight: 700;
-        color: #0A1931;
-    }
-    .nav-link.active {
-        color: #2E7D32;
-        position: relative;
-    }
-    .nav-link.active::after {
-        content: '';
-        position: absolute;
-        bottom: -4px;
-        left: 0;
-        width: 100%;
-        height: 2px;
-        background-color: #2E7D32;
-    }
-    .nav-link-mobile.active {
-        color: #84CC16 !important;
-    }
-    .prose {
-        max-width: 80ch;
-        margin-left: auto;
-        margin-right: auto;
-    }
-    .prose h1.page-title {
-         color: #FFFFFF;
-         text-align: center;
-         margin-bottom: 0;
-    }
-    .prose h2 {
-        font-size: 1.875rem;
-        margin-bottom: 1rem;
-        margin-top: 2rem;
-    }
-    .prose p, .prose ul, .prose ol {
-        margin-bottom: 1rem;
-        line-height: 1.75;
-    }
-    .prose ul, .prose ol {
-        list-style-position: inside;
-    }
-    .prose ul {
-        list-style-type: disc;
-    }
-    .prose ol {
-        list-style-type: decimal;
-    }
-    .prose a {
-        color: #2E7D32;
-        text-decoration: underline;
-    }
-    .prose a:hover {
-        color: #84CC16;
-    }
 
-    /* ✅ Consistent container padding fix */
-    .container {
-        padding-left: 1rem !important;  /* 16px */
-        padding-right: 1rem !important; /* 16px */
-        max-width: 1280px !important;
-    }
-</style>
+    <style>
+        body {
+            background-color: #F4F7F5;
+            color: #1F2937;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
 
+        .sukar-highlight {
+            background: linear-gradient(120deg, #22C55E 0%, #4ADE80 50%, #16A34A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(34, 197, 94, 0.25);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.12s; }
+        .reveal-delay-2 { transition-delay: 0.24s; }
+
+        /* Navigation active underline */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #22C55E;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link.active {
+            color: #22C55E;
+        }
+
+        /* Preloader */
+        #preloader {
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #preloader.hidden-loader {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Policy Typography */
+        .policy-prose h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #070B09;
+            margin-top: 2.25rem;
+            margin-bottom: 0.75rem;
+        }
+        .policy-prose p {
+            color: #4B5563;
+            line-height: 1.75;
+            margin-bottom: 1rem;
+        }
+        .policy-prose a {
+            color: #16A34A;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .policy-prose a:hover {
+            color: #070B09;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070B09;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #22C55E;
+            border-radius: 4px;
+        }
+
+        /* Seamless Infinite Oversized Marquee (Matching index.html) */
+        .marquee-section {
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background-color: #0E1512;
+            position: relative;
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+            animation: marqueeScroll 32s linear infinite;
+        }
+        .marquee-item {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: 200px;
+            line-height: 0.78;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            color: rgba(34, 197, 94, 0.18);
+            padding-right: 0.35em;
+            user-select: none;
+            pointer-events: none;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        @media (max-width: 1024px) {
+            .marquee-section { height: 115px; }
+            .marquee-item { font-size: 140px; }
+        }
+        @media (max-width: 640px) {
+            .marquee-section { height: 75px; }
+            .marquee-item { font-size: 92px; }
+        }
+    </style>
 </head>
-<body class="bg-secondary font-body">
+<body class="antialiased selection:bg-brand-green selection:text-brand-black">
 
-    <!-- Header -->
-    <header id="main-header" class="text-white absolute top-5 left-0 right-0 z-40 transition-all duration-300">
-        <div class="container mx-auto flex justify-between items-center p-4">
-            <a href="index.html" class="flex items-center z-50">
-                <img src="sukarbackgroundremoved.png" alt="SUKAR GREEN ENERGY Logo" class="h-10" style="height: 40px;" onerror="this.onerror=null; this.src='https://placehold.co/200x40/0A1931/FFFFFF?text=SUKAR+GREEN+ENERGY';">
+    <!-- Preloader with your new SK Icon -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-brand-black flex flex-col items-center justify-center">
+        <img src="sukar_new_icon.png" alt="SUKAR Icon" class="w-20 h-20 object-contain animate-pulse-glow mb-4 rounded-xl"
+             onerror="this.onerror=null; this.src='https://placehold.co/80x80/070B09/22C55E?text=SK';">
+        <p class="font-display text-white tracking-[0.3em] text-sm uppercase animate-pulse">
+            <span class="text-brand-green font-bold">SUKAR</span> Green Energy
+        </p>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <a href="index.html" class="flex items-center group focus:outline-none">
+                <img src="sukar_new_white_bg.png" alt="SUKAR GREEN ENERGY"
+                     class="h-10 sm:h-12 w-auto object-contain rounded transition-transform duration-300 group-hover:scale-105"
+                     onerror="this.onerror=null; this.src='https://placehold.co/220x48/070B09/22C55E?text=SUKAR+GREEN+ENERGY';">
             </a>
+
+            <!-- Desktop Navigation -->
             <nav class="hidden md:flex items-center space-x-8">
-                <a href="index.html" class="nav-link text-lg hover:text-success transition-colors duration-300">Home</a>
-                <a href="about.html" class="nav-link text-lg hover:text-success transition-colors duration-300">About Us</a>
-                <a href="services.html" class="nav-link text-lg hover:text-success transition-colors duration-300">Services</a>
-                <a href="projects.html" class="nav-link text-lg hover:text-success transition-colors duration-300">Projects</a>
-                <a href="contact.html" class="nav-link text-lg hover:text-success transition-colors duration-300">Contact</a>
+                <a href="index.html" class="nav-link text-white/90 text-sm font-semibold tracking-wide uppercase transition-colors hover:text-brand-green">Home</a>
+                <a href="about.html" class="nav-link text-white/90 text-sm font-semibold tracking-wide uppercase transition-colors hover:text-brand-green">About Us</a>
+                <a href="services.html" class="nav-link text-white/90 text-sm font-semibold tracking-wide uppercase transition-colors hover:text-brand-green">Services</a>
+                <a href="projects.html" class="nav-link text-white/90 text-sm font-semibold tracking-wide uppercase transition-colors hover:text-brand-green">Projects</a>
+                <a href="invest.html" class="nav-link text-brand-green text-sm font-semibold tracking-wide uppercase transition-colors hover:text-white">Invest</a>
+                <a href="contact.html" class="bg-brand-green hover:bg-brand-emerald text-brand-black font-bold text-sm px-6 py-2.5 rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(34,197,94,0.3)] hover:shadow-[0_0_30px_rgba(34,197,94,0.6)] transform hover:-translate-y-0.5">
+                    Contact Us
+                </a>
             </nav>
-            <div class="md:hidden">
-                <button id="mobile-menu-button" class="p-2 z-50 relative">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
-                </button>
-            </div>
-        </div>
-    </header>
-    
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="fixed inset-0 bg-primary z-50 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
-        <div class="flex justify-between items-center p-4 border-b border-gray-700 flex-shrink-0">
-             <a href="index.html" class="flex items-center">
-                <img src="sukarbackgroundremoved.png" alt="SUKAR GREEN ENERGY Logo" class="h-10" onerror="this.onerror=null; this.src='https://placehold.co/200x40/0A1931/FFFFFF?text=SUKAR';">
-            </a>
-            <button id="close-menu-button" class="p-2 text-white">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors" aria-label="Open menu">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
             </button>
         </div>
-        <nav class="flex flex-col items-start w-full pt-8">
-            <a href="index.html" class="nav-link-mobile text-white text-2xl py-4 px-5 border-b border-gray-700 transition-colors duration-300 hover:bg-white/5 w-full text-left">Home</a>
-            <a href="about.html" class="nav-link-mobile text-white text-2xl py-4 px-5 border-b border-gray-700 transition-colors duration-300 hover:bg-white/5 w-full text-left">About Us</a>
-            <a href="services.html" class="nav-link-mobile text-white text-2xl py-4 px-5 border-b border-gray-700 transition-colors duration-300 hover:bg-white/5 w-full text-left">Services</a>
-            <a href="projects.html" class="nav-link-mobile text-white text-2xl py-4 px-5 border-b border-gray-700 transition-colors duration-300 hover:bg-white/5 w-full text-left">Projects</a>
-            <a href="contact.html" class="nav-link-mobile text-white text-2xl py-4 px-5 border-gray-700 transition-colors duration-300 hover:bg-white/5 w-full text-left border-b-0">Contact</a>
+    </header>
+
+    <!-- Mobile Fullscreen Drawer -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-brand-black/98 backdrop-blur-xl transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
+        <div class="flex justify-between items-center p-5 border-b border-white/10">
+            <img src="sukar_new_white_bg.png" alt="SUKAR GREEN ENERGY" class="h-10 w-auto object-contain rounded"
+                 onerror="this.onerror=null; this.src='https://placehold.co/180x40/070B09/22C55E?text=SUKAR';">
+            <button id="close-menu-button" class="p-2 text-white/80 hover:text-brand-green transition-colors" aria-label="Close menu">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <nav class="flex flex-col p-6 space-y-2 flex-grow">
+            <a href="index.html" class="text-white hover:text-brand-green text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">Home</a>
+            <a href="about.html" class="text-white hover:text-brand-green text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">About Us</a>
+            <a href="services.html" class="text-white hover:text-brand-green text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">Services</a>
+            <a href="projects.html" class="text-white hover:text-brand-green text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">Projects</a>
+            <a href="invest.html" class="text-brand-green hover:text-white text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">Partner &amp; Invest</a>
+            <a href="contact.html" class="mt-6 text-center bg-brand-green text-brand-black font-bold text-lg py-4 rounded-xl shadow-lg">Contact Us</a>
         </nav>
+        <div class="p-6 flex items-center space-x-3 border-t border-white/10">
+            <img src="sukar_new_icon.png" alt="SK" class="w-8 h-8 object-contain rounded">
+            <span class="text-white/50 text-sm">&copy; <span class="current-year"></span> Sukar Green Energy</span>
+        </div>
     </div>
 
     <main>
-        <!-- Page Title Banner -->
-        <div id="hero-section" class="relative bg-primary h-64 flex items-center justify-center">
-             <div class="prose">
-                <h1 class="text-4xl md:text-5xl font-bold page-title">Cookie Policy</h1>
-            </div>
-        </div>
+        <!-- PAGE HERO BANNER -->
+        <section id="hero-section" class="relative bg-brand-black pt-36 pb-20 sm:pt-44 sm:pb-24 overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_center,rgba(34,197,94,0.16),transparent_65%)] pointer-events-none"></div>
+            <img src="sukar_new_icon.png" alt="" aria-hidden="true"
+                 class="absolute -right-16 -bottom-16 w-72 h-72 object-contain opacity-[0.06] pointer-events-none select-none">
 
-        <!-- Main Content -->
-        <div class="py-16 md:py-24">
-            <div class="container mx-auto px-4">
-                <div class="prose bg-white p-8 md:p-12 rounded-lg shadow-lg -mt-32 relative z-10">
-                    <p><strong>Last updated: August 07, 2024</strong></p>
-                    <p>This Cookie Policy explains what cookies are and how we use them. You should read this policy to understand what cookies are, how we use them, the types of cookies we use, the information we collect using cookies, how that information is used, and how to control your cookie preferences. For further information on how we use, store, and keep your personal data secure, see our <a href="privacy-policy.html">Privacy Policy</a>.</p>
-                    
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <div class="inline-flex items-center space-x-2 bg-white/5 border border-brand-green/30 px-4 py-1.5 rounded-full mb-6 reveal active">
+                    <img src="sukar_new_icon.png" alt="SK" class="w-5 h-5 object-contain rounded">
+                    <span class="text-brand-green text-xs font-bold uppercase tracking-widest">Legal &amp; Compliance</span>
+                </div>
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-5 reveal active reveal-delay-1">
+                    Cookie <span class="sukar-highlight">Policy</span>
+                </h1>
+                <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed reveal active reveal-delay-2">
+                    How Sukar Green Energy uses cookies and similar technologies to improve your browsing experience.
+                </p>
+            </div>
+        </section>
+
+        <!-- MAIN POLICY CONTENT -->
+        <section class="py-16 lg:py-24 bg-brand-light">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <article class="bg-white rounded-3xl p-7 sm:p-10 lg:p-12 shadow-sm border border-gray-200 policy-prose reveal">
+                    <div class="inline-flex items-center space-x-2 bg-brand-green/10 text-brand-emerald px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
+                        <span>Last updated: August 07, 2024</span>
+                    </div>
+
+                    <p>
+                        This Cookie Policy explains what cookies are and how we use them. You should read this policy to understand what cookies are, how we use them, the types of cookies we use, the information we collect using cookies, how that information is used, and how to control your cookie preferences. For further information on how we use, store, and keep your personal data secure, see our <a href="privacy-policy.html">Privacy Policy</a>.
+                    </p>
+
                     <h2>What Are Cookies?</h2>
-                    <p>Cookies are small text files that are used to store small pieces of information. They are stored on your device when the website is loaded on your browser. These cookies help us make the website function properly, make it more secure, provide a better user experience, understand how the website performs, and analyze what works and where it needs improvement.</p>
-                    
+                    <p>
+                        Cookies are small text files that are used to store small pieces of information. They are stored on your device when the website is loaded on your browser. These cookies help us make the website function properly, make it more secure, provide a better user experience, understand how the website performs, and analyze what works and where it needs improvement.
+                    </p>
+
                     <h2>How Do We Use Cookies?</h2>
-                    <p>As with most online services, our website uses first-party and third-party cookies for several purposes. First-party cookies are mostly necessary for the website to function the right way, and they do not collect any of your personally identifiable data.</p>
-                    <p>The third-party cookies used on our website are mainly for understanding how the website performs, how you interact with our website, keeping our services secure, providing advertisements that are relevant to you, and all in all providing you with a better and improved user experience and helping to speed up your future interactions with our website.</p>
-                    
+                    <p>
+                        As with most online services, our website uses first-party and third-party cookies for several purposes. First-party cookies are mostly necessary for the website to function the right way, and they do not collect any of your personally identifiable data.
+                    </p>
+                    <p>
+                        The third-party cookies used on our website are mainly for understanding how the website performs, how you interact with our website, keeping our services secure, providing advertisements that are relevant to you, and all in all providing you with a better and improved user experience and helping to speed up your future interactions with our website.
+                    </p>
+
                     <h2>What Types of Cookies Do We Use?</h2>
-                    <ul>
-                        <li><strong>Essential Cookies:</strong> Some cookies are essential for you to be able to experience the full functionality of our site. They allow us to maintain user sessions and prevent any security threats. They do not collect or store any personal information.</li>
-                        <li><strong>Statistics Cookies:</strong> These cookies store information like the number of visitors to the website, the number of unique visitors, which pages of the website have been visited, the source of the visit, etc. This data helps us understand and analyze how well the website performs and where it needs improvement.</li>
-                        <li><strong>Functional Cookies:</strong> These are the cookies that help certain non-essential functionalities on our website. These functionalities include embedding content like videos or sharing content of the website on social media platforms.</li>
-                        <li><strong>Preference Cookies:</strong> These cookies help us store your settings and browsing preferences like language preferences so that you have a better and more efficient experience on future visits to the website.</li>
-                    </ul>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+                        <div class="bg-brand-light border border-gray-200 rounded-2xl p-5">
+                            <h3 class="font-display font-bold text-brand-black text-base mb-1.5">Essential Cookies</h3>
+                            <p class="text-sm text-gray-600 mb-0">Necessary for core site functionality. They maintain user sessions and prevent security threats without collecting personal information.</p>
+                        </div>
+                        <div class="bg-brand-light border border-gray-200 rounded-2xl p-5">
+                            <h3 class="font-display font-bold text-brand-black text-base mb-1.5">Statistics Cookies</h3>
+                            <p class="text-sm text-gray-600 mb-0">Store anonymous metrics like visitor counts, pages visited, and traffic sources to help us improve website performance.</p>
+                        </div>
+                        <div class="bg-brand-light border border-gray-200 rounded-2xl p-5">
+                            <h3 class="font-display font-bold text-brand-black text-base mb-1.5">Functional Cookies</h3>
+                            <p class="text-sm text-gray-600 mb-0">Support non-essential features such as embedding videos or sharing website content on social media platforms.</p>
+                        </div>
+                        <div class="bg-brand-light border border-gray-200 rounded-2xl p-5">
+                            <h3 class="font-display font-bold text-brand-black text-base mb-1.5">Preference Cookies</h3>
+                            <p class="text-sm text-gray-600 mb-0">Remember your settings and browsing preferences, such as language choices, for a smoother experience on future visits.</p>
+                        </div>
+                    </div>
 
                     <h2>How Can I Control My Cookie Preferences?</h2>
-                    <p>Should you decide to change your preferences later through your browsing session, you can click on the "Privacy & Cookie Policy" tab on your screen. This will display the consent notice again, enabling you to change your preferences or withdraw your consent entirely.</p>
-                    <p>In addition to this, different browsers provide different methods to block and delete cookies used by websites. You can change the settings of your browser to block/delete the cookies. To find out more about how to manage and delete cookies, visit <a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">wikipedia.org</a> or <a href="https://www.allaboutcookies.org" target="_blank" rel="noopener noreferrer">www.allaboutcookies.org</a>.</p>
-                </div>
+                    <p>
+                        Should you decide to change your preferences later through your browsing session, you can click on the "Privacy &amp; Cookie Policy" tab on your screen. This will display the consent notice again, enabling you to change your preferences or withdraw your consent entirely.
+                    </p>
+                    <p>
+                        In addition to this, different browsers provide different methods to block and delete cookies used by websites. You can change the settings of your browser to block or delete the cookies. To find out more about how to manage and delete cookies, visit <a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">wikipedia.org</a> or <a href="https://www.allaboutcookies.org" target="_blank" rel="noopener noreferrer">www.allaboutcookies.org</a>.
+                    </p>
+                </article>
             </div>
-        </div>
+        </section>
+
+        <!-- OVERSIZED ANIMATED TEXT MARQUEE (Matching index.html) -->
+        <section class="marquee-section" aria-hidden="true">
+            <div class="marquee-track">
+                <span class="marquee-item">SUKAR GREEN ENERGY &nbsp;&bull;&nbsp;</span>
+                <span class="marquee-item">SUKAR GREEN ENERGY &nbsp;&bull;&nbsp;</span>
+                <span class="marquee-item">SUKAR GREEN ENERGY &nbsp;&bull;&nbsp;</span>
+                <span class="marquee-item">SUKAR GREEN ENERGY &nbsp;&bull;&nbsp;</span>
+            </div>
+        </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-primary text-white pt-16 pb-8">
-        <div class="container mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 mb-8 text-white">
+    <!-- FOOTER (Matching index.html) -->
+    <footer class="bg-brand-black text-white pt-16 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
                 <div class="lg:col-span-2">
-                    <p class="text-text-light/80 max-w-md mb-6">Your trusted partner for specialized work in renewable energy projects.</p>
-                     <a href="contact.html" class="inline-flex items-center text-white hover:text-light-green transition-colors duration-300 group">
-                        <span class="text-lg font-medium mr-2">Get in touch</span>
-                        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    <img src="sukar_new_white_bg.png" alt="SUKAR GREEN ENERGY" class="h-12 w-auto object-contain rounded mb-4"
+                         onerror="this.onerror=null; this.src='https://placehold.co/200x48/070B09/22C55E?text=SUKAR';">
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm mb-6">
+                        Your trusted partner for specialized contracting and execution in renewable energy projects across India.
+                    </p>
+                    <a href="contact.html" class="inline-flex items-center text-brand-green hover:text-white font-semibold text-sm transition-colors">
+                        Start a Conversation &rarr;
                     </a>
                 </div>
+
                 <div>
-                    <h4 class="text-xl font-bold font-heading mb-4 uppercase text-success">About</h4>
-                    <ul class="space-y-2 text-text-light/80">
-                        <li><a href="index.html" class="hover:text-success transition-colors">Home</a></li>
-                        <li><a href="about.html" class="hover:text-success transition-colors">Why Sukar Energy</a></li>
-                        <li><a href="contact.html" class="hover:text-success transition-colors">Contact</a></li>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-4">Company</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="index.html" class="hover:text-brand-green transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-brand-green transition-colors">Why Sukar Energy</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-green transition-colors">Contact</a></li>
                     </ul>
                 </div>
+
                 <div>
-                    <h4 class="text-xl font-bold font-heading mb-4 uppercase text-success">What We Do</h4>
-                    <ul class="space-y-2 text-text-light/80">
-                        <li><a href="services.html" class="hover:text-success transition-colors">Services</a></li>
-                        <li><a href="projects.html" class="hover:text-success transition-colors">Projects</a></li>
-                         <li><a href="about.html" class="hover:text-success transition-colors">About Us</a></li>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-4">What We Do</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="services.html" class="hover:text-brand-green transition-colors">Services</a></li>
+                        <li><a href="projects.html" class="hover:text-brand-green transition-colors">Projects</a></li>
+                        <li><a href="invest.html" class="hover:text-brand-green transition-colors">Invest</a></li>
                     </ul>
                 </div>
+
                 <div>
-                    <h4 class="text-xl font-bold font-heading mb-4 uppercase text-success">Contact Details</h4>
-                    <ul class="space-y-2 text-text-light/80">
-                        <li><a href="mailto:info@sukarenergy.com" class="hover:text-success transition-colors">contact@sukargreenenergy.com</a></li>
-                        <li><a href="tel:+911234567890" class="hover:text-success transition-colors">+91 9535325933</a></li>
-                        <li>#541, Ward 6, Siruguppa, <br>Bellary, KA, India</li>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-4">Contact</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="mailto:contact@sukargreenenergy.com" class="hover:text-brand-green transition-colors break-all">contact@sukargreenenergy.com</a></li>
+                        <li><a href="tel:+919535325933" class="hover:text-brand-green transition-colors">+91 9535325933</a></li>
+                        <li class="leading-relaxed">#541, Ward 6, Siruguppa,<br>Bellary, KA, India</li>
                     </ul>
                 </div>
             </div>
-            <div class="border-t border-gray-700 pt-6 mt-6 flex flex-col md:flex-row justify-between items-center text-sm text-text-light/80">
-                <div class="flex flex-wrap justify-center items-center text-center gap-x-4 gap-y-2 order-1 md:order-2 mb-6 md:mb-0">
-                    <a href="cookie-policy.html" class="hover:text-success transition-colors">Cookie Policy</a>
-                    <a href="terms-and-conditions.html" class="hover:text-success transition-colors">Terms and Conditions</a>
-                    <a href="privacy-policy.html" class="hover:text-success transition-colors">Privacy Policy</a>
-                    <a href="#" class="hover:text-success transition-colors">Sitemap</a>
-                </div>
-                <div class="hidden md:flex items-center order-1">
-                    <img src="sukarbackgroundremoved.png" alt="SUKAR GREEN ENERGY Logo" class="h-8 mr-4" onerror="this.onerror=null; this.src='https://placehold.co/100x32/0A1931/FFFFFF?text=SUKAR';">
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <div class="flex items-center space-x-3">
+                    <img src="sukar_new_icon.png" alt="SK" class="w-6 h-6 object-contain rounded">
                     <span>&copy; <span class="current-year"></span> SUKAR GREEN ENERGY. All Rights Reserved.</span>
                 </div>
-                <div class="md:hidden order-2 mb-4">
-                     <img src="sukarbackgroundremoved.png" alt="SUKAR GREEN ENERGY Logo" class="h-8 mx-auto" onerror="this.onerror=null; this.src='https://placehold.co/100x32/0A1931/FFFFFF?text=SUKAR';">
+
+                <div class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+                    <a href="cookie-policy.html" class="text-brand-green font-semibold transition-colors">Cookie Policy</a>
+                    <a href="terms-and-conditions.html" class="hover:text-brand-green transition-colors">Terms &amp; Conditions</a>
+                    <a href="privacy-policy.html" class="hover:text-brand-green transition-colors">Privacy Policy</a>
+                    <a href="contact.html" class="hover:text-brand-green transition-colors">Sitemap</a>
                 </div>
-                <div class="md:hidden order-3 text-center mb-4">
-                    <span>&copy; <span class="current-year"></span> SUKAR GREEN ENERGY. All Rights Reserved.</span>
-                </div>
-                <div class="order-4 md:order-3 text-center">
-                     <p class="designer-credit">
-                        Designed by <a href="https://nehkarsolutions.com" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-light-green transition-colors">Nehkar Solutions</a>
-                    </p>
+
+                <div>
+                    Designed by <a href="https://nehkarsolutions.com" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-brand-green font-semibold transition-colors">Nehkar Solutions</a>
                 </div>
             </div>
         </div>
     </footer>
 
+    <!-- JAVASCRIPT -->
     <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const closeMenuButton = document.getElementById('close-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.remove('translate-x-full');
-        });
-
-        closeMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.add('translate-x-full');
-        });
-
-        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-        const mainHeaderLinks = document.querySelectorAll('.nav-link');
-        const mobileNavLinks = document.querySelectorAll('.nav-link-mobile');
-
-        const setActiveLink = (links) => {
-            links.forEach(link => {
-                const linkPage = link.getAttribute('href');
-                if (linkPage === currentPage || (currentPage === '' && linkPage === 'index.html')) {
-                    link.classList.add('active');
-                }
+        document.addEventListener('DOMContentLoaded', () => {
+            // Preloader Fade Out
+            const preloader = document.getElementById('preloader');
+            window.addEventListener('load', () => {
+                setTimeout(() => preloader.classList.add('hidden-loader'), 350);
             });
-        }
-        
-        setActiveLink(mainHeaderLinks);
-        setActiveLink(mobileNavLinks);
+            setTimeout(() => preloader.classList.add('hidden-loader'), 1100);
 
-        document.querySelectorAll('.current-year').forEach(span => {
-            span.textContent = new Date().getFullYear();
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-button');
+            const closeMenuBtn = document.getElementById('close-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-full');
+                document.body.style.overflow = 'hidden';
+            });
+            closeMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+                document.body.style.overflow = '';
+            });
+
+            // Dynamic Current Year
+            document.querySelectorAll('.current-year').forEach(el => {
+                el.textContent = new Date().getFullYear();
+            });
+
+            // Sticky Glass Header on Scroll
+            const header = document.getElementById('main-header');
+            const handleScroll = () => {
+                if (window.scrollY > 40) {
+                    header.classList.remove('bg-transparent', 'py-4');
+                    header.classList.add('bg-brand-black/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10', 'py-2.5');
+                } else {
+                    header.classList.add('bg-transparent', 'py-4');
+                    header.classList.remove('bg-brand-black/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10', 'py-2.5');
+                }
+            };
+            window.addEventListener('scroll', handleScroll);
+            handleScroll();
+
+            // Scroll Reveal Observer
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
         });
-        
-        // --- Dynamic Header on Scroll ---
-        const header = document.getElementById('main-header');
-        const heroSection = document.getElementById('hero-section');
-        const scrollThreshold = 50; 
-
-        function handleScroll() {
-            if (window.scrollY >= scrollThreshold) {
-                header.classList.remove('absolute', 'top-5');
-                header.classList.add('fixed', 'top-0', 'bg-primary/95', 'backdrop-blur-sm', 'shadow-lg');
-                if (heroSection) {
-                    heroSection.classList.add('scrolled');
-                }
-            } else {
-                header.classList.remove('fixed', 'top-0', 'bg-primary/95', 'backdrop-blur-sm', 'shadow-lg');
-                header.classList.add('absolute', 'top-5');
-                if (heroSection) {
-                    heroSection.classList.remove('scrolled');
-                }
-            }
-        }
-
-        window.addEventListener('scroll', handleScroll);
-        handleScroll();
-    });
     </script>
     <script src="cookie-consent.js" defer></script>
 </body>
