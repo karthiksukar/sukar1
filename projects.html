@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Projects | SUKAR GREEN ENERGY</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+
     <!-- Canonical URL -->
     <link rel="canonical" href="https://sukargreenenergy.com/projects" />
+
+    <!-- Favicon using your new SK Icon -->
+    <link rel="icon" type="image/png" href="sukar_new_icon.png">
 
     <!-- Organization Schema -->
     <script type="application/ld+json">
@@ -17,448 +18,781 @@
       "@type": "Organization",
       "name": "Sukar Green Energy",
       "url": "https://sukargreenenergy.com",
-      "logo": "https://sukargreenenergy.com/favicon.png"
+      "logo": "https://sukargreenenergy.com/sukar_new_icon.png"
     }
     </script>
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="favicon.png">
-    
-    <!-- Google Fonts: Lora -->
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
-    <!-- Custom Tailwind Config & Styles -->
+    <!-- Tailwind Custom Configuration matching index.html -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        'primary': '#0A1931', // Deep Navy
-                        'secondary': '#F8F8F8', // Off-White
-                        'accent': '#D4AF37', // Rich Gold
-                        'text-dark': '#333333', // Dark Gray
-                        'text-light': '#F8F8F8',
-                        'success': '#2E7D32', // Muted Green
-                        'light-green': '#84CC16', // Vibrant, light green
+                        'brand-black': '#070B09',
+                        'brand-dark': '#0E1512',
+                        'brand-green': '#22C55E',
+                        'brand-emerald': '#16A34A',
+                        'brand-light': '#F4F7F5',
                     },
                     fontFamily: {
-                        'heading': ['Lora', 'Georgia', 'serif'],
-                        'body': ['Lora', 'Georgia', 'serif'],
+                        'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'display': ['"Space Grotesk"', 'sans-serif'],
                     },
+                    animation: {
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { filter: 'drop-shadow(0 0 8px rgba(34, 197, 94, 0.4))' },
+                            '50%': { filter: 'drop-shadow(0 0 22px rgba(34, 197, 94, 0.85))' },
+                        }
+                    }
                 }
             }
         }
     </script>
+
     <style>
         body {
-            background-color: #F8F8F8;
-            color: #333333;
-            font-family: 'Lora', 'Georgia', 'serif';
-            font-weight: 400;
+            background-color: #F4F7F5;
+            color: #1F2937;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
         }
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Lora', 'Georgia', 'serif';
-            font-weight: 700;
-            color: #0A1931;
+
+        .sukar-highlight {
+            background: linear-gradient(120deg, #22C55E 0%, #4ADE80 50%, #16A34A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(34, 197, 94, 0.25);
         }
-        .nav-link.active {
-            color: #2E7D32;
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.12s; }
+        .reveal-delay-2 { transition-delay: 0.24s; }
+
+        /* Navigation active underline */
+        .nav-link {
             position: relative;
         }
-        .nav-link.active::after {
+        .nav-link::after {
             content: '';
             position: absolute;
-            bottom: -4px;
+            bottom: -6px;
             left: 0;
-            width: 100%;
+            width: 0;
             height: 2px;
-            background-color: #2E7D32;
+            background-color: #22C55E;
+            transition: width 0.3s ease;
         }
-        
-        .nav-link-mobile.active {
-            color: #84CC16 !important;
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
         }
-        .prose h1.page-title {
-             color: #FFFFFF;
-             text-align: center;
-             margin-bottom: 0;
+        .nav-link.active {
+            color: #22C55E;
         }
-        
-        /* Custom style for the image container to handle overlay transition */
-        .image-overlay-container {
+
+        /* Preloader */
+        #preloader {
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #preloader.hidden-loader {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070B09;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #22C55E;
+            border-radius: 4px;
+        }
+
+        /* Seamless Infinite Oversized Marquee (Matching index.html) */
+        .marquee-section {
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background-color: #0E1512;
             position: relative;
-            overflow: hidden; /* Ensures the image and overlay stay within bounds */
         }
-
-        .image-overlay {
-            position: absolute;
-            inset: 0;
-            background-color: #0A1931; /* primary color */
-            opacity: 0.6; /* initial darkness - decreased from 0.75 */
-            transition: opacity 0.3s ease-in-out; /* smooth transition */
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+            animation: marqueeScroll 32s linear infinite;
         }
-
-        .image-overlay-container:hover .image-overlay {
-            opacity: 0; /* fully transparent on hover */
+        .marquee-item {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: 200px;
+            line-height: 0.78;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            color: rgba(34, 197, 94, 0.18);
+            padding-right: 0.35em;
+            user-select: none;
+            pointer-events: none;
         }
-
-        /* ✅ Consistent container padding fix */
-        .container {
-            padding-left: 1rem !important;  /* 16px */
-            padding-right: 1rem !important; /* 16px */
-            max-width: 1280px !important;
+        @keyframes marqueeScroll {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        @media (max-width: 1024px) {
+            .marquee-section { height: 115px; }
+            .marquee-item { font-size: 140px; }
+        }
+        @media (max-width: 640px) {
+            .marquee-section { height: 75px; }
+            .marquee-item { font-size: 92px; }
         }
     </style>
-
 </head>
-<body class="bg-secondary font-body">
+<body class="antialiased selection:bg-brand-green selection:text-brand-black">
 
-    <!-- Header -->
-    <header id="main-header" class="text-white absolute top-5 left-0 right-0 z-40 transition-all duration-300">
-        <div class="container mx-auto flex justify-between items-center p-4">
-            <a href="index.html" class="flex items-center z-50">
-                <img src="sukarbackgroundremoved.png" alt="SUKAR GREEN ENERGY Logo" class="h-10" style="height: 40px;" onerror="this.onerror=null; this.src='https://placehold.co/200x40/0A1931/FFFFFF?text=SUKAR+GREEN+ENERGY'">
+    <!-- Preloader with your new SK Icon -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-brand-black flex flex-col items-center justify-center">
+        <img src="sukar_new_icon.png" alt="SUKAR Icon" class="w-20 h-20 object-contain animate-pulse-glow mb-4 rounded-xl"
+             onerror="this.onerror=null; this.src='https://placehold.co/80x80/070B09/22C55E?text=SK';">
+        <p class="font-display text-white tracking-[0.3em] text-sm uppercase animate-pulse">
+            <span class="text-brand-green font-bold">SUKAR</span> Green Energy
+        </p>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <a href="index.html" class="flex items-center group focus:outline-none">
+                <img src="sukar_new_white_bg.png" alt="SUKAR GREEN ENERGY" 
+                     class="h-10 sm:h-12 w-auto object-contain rounded transition-transform duration-300 group-hover:scale-105"
+                     onerror="this.onerror=null; this.src='https://placehold.co/220x48/070B09/22C55E?text=SUKAR+GREEN+ENERGY';">
             </a>
+
+            <!-- Desktop Navigation -->
             <nav class="hidden md:flex items-center space-x-8">
-                <a href="index.html" class="nav-link text-lg hover:text-success transition-colors duration-300">Home</a>
-                <a href="about.html" class="nav-link text-lg hover:text-success transition-colors duration-300">About Us</a>
-                <a href="services.html" class="nav-link text-lg hover:text-success transition-colors duration-300">Services</a>
-                <a href="projects.html" class="nav-link text-lg hover:text-success transition-colors duration-300">Projects</a>
-                <a href="contact.html" class="nav-link text-lg hover:text-success transition-colors duration-300">Contact</a>
+                <a href="index.html" class="nav-link text-white/90 text-sm font-semibold tracking-wide uppercase transition-colors hover:text-brand-green">Home</a>
+                <a href="about.html" class="nav-link text-white/90 text-sm font-semibold tracking-wide uppercase transition-colors hover:text-brand-green">About Us</a>
+                <a href="services.html" class="nav-link text-white/90 text-sm font-semibold tracking-wide uppercase transition-colors hover:text-brand-green">Services</a>
+                <a href="projects.html" class="nav-link active text-white text-sm font-semibold tracking-wide uppercase transition-colors hover:text-brand-green">Projects</a>
+                <a href="invest.html" class="nav-link text-brand-green text-sm font-semibold tracking-wide uppercase transition-colors hover:text-white">Invest</a>
+                <a href="contact.html" class="bg-brand-green hover:bg-brand-emerald text-brand-black font-bold text-sm px-6 py-2.5 rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(34,197,94,0.3)] hover:shadow-[0_0_30px_rgba(34,197,94,0.6)] transform hover:-translate-y-0.5">
+                    Contact Us
+                </a>
             </nav>
-            <div class="md:hidden">
-                <button id="mobile-menu-button" class="p-2 z-50 relative">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
-                </button>
-            </div>
-        </div>
-    </header>
-    
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="fixed inset-0 bg-primary z-50 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
-        <div class="flex justify-between items-center p-4 border-b border-gray-700 flex-shrink-0">
-             <a href="index.html" class="flex items-center">
-                <img src="sukarbackgroundremoved.png" alt="SUKAR GREEN ENERGY Logo" class="h-10" onerror="this.onerror=null; this.src='https://placehold.co/200x40/0A1931/FFFFFF?text=SUKAR'">
-            </a>
-            <button id="close-menu-button" class="p-2 text-white">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors" aria-label="Open menu">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
             </button>
         </div>
-        <nav class="flex flex-col items-start w-full pt-8">
-            <a href="index.html" class="nav-link-mobile text-white text-2xl py-4 px-5 border-b border-gray-700 transition-colors duration-300 hover:bg-white/5 w-full text-left">Home</a>
-            <a href="about.html" class="nav-link-mobile text-white text-2xl py-4 px-5 border-b border-gray-700 transition-colors duration-300 hover:bg-white/5 w-full text-left">About Us</a>
-            <a href="services.html" class="nav-link-mobile text-white text-2xl py-4 px-5 border-b border-gray-700 transition-colors duration-300 hover:bg-white/5 w-full text-left">Services</a>
-            <a href="projects.html" class="nav-link-mobile text-white text-2xl py-4 px-5 border-b border-gray-700 transition-colors duration-300 hover:bg-white/5 w-full text-left">Projects</a>
-            <a href="contact.html" class="nav-link-mobile text-white text-2xl py-4 px-5 border-gray-700 transition-colors duration-300 hover:bg-white/5 w-full text-left border-b-0">Contact</a>
+    </header>
+
+    <!-- Mobile Fullscreen Drawer -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-brand-black/98 backdrop-blur-xl transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
+        <div class="flex justify-between items-center p-5 border-b border-white/10">
+            <img src="sukar_new_white_bg.png" alt="SUKAR GREEN ENERGY" class="h-10 w-auto object-contain rounded"
+                 onerror="this.onerror=null; this.src='https://placehold.co/180x40/070B09/22C55E?text=SUKAR';">
+            <button id="close-menu-button" class="p-2 text-white/80 hover:text-brand-green transition-colors" aria-label="Close menu">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <nav class="flex flex-col p-6 space-y-2 flex-grow">
+            <a href="index.html" class="text-white hover:text-brand-green text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">Home</a>
+            <a href="about.html" class="text-white hover:text-brand-green text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">About Us</a>
+            <a href="services.html" class="text-white hover:text-brand-green text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">Services</a>
+            <a href="projects.html" class="text-brand-green text-2xl font-display font-bold py-4 border-b border-white/10">Projects</a>
+            <a href="invest.html" class="text-brand-green hover:text-white text-2xl font-display font-semibold py-4 border-b border-white/10 transition-colors">Partner &amp; Invest</a>
+            <a href="contact.html" class="mt-6 text-center bg-brand-green text-brand-black font-bold text-lg py-4 rounded-xl shadow-lg">Get in Touch</a>
         </nav>
+        <div class="p-6 flex items-center space-x-3 border-t border-white/10">
+            <img src="sukar_new_icon.png" alt="SK" class="w-8 h-8 object-contain rounded">
+            <span class="text-white/50 text-sm">&copy; <span class="current-year"></span> Sukar Green Energy</span>
+        </div>
     </div>
 
     <main>
-        <!-- Page Title Banner -->
-        <div id="hero-section" class="relative bg-primary flex items-end justify-center min-h-[200px] md:min-h-[250px] pb-6 md:pb-10">
-            <div class="container mx-auto px-4">
-                <div class="text-center">
-                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-                        Our Project Experience
-                    </h1>
+        <!-- PAGE HERO BANNER -->
+        <section id="hero-section" class="relative bg-brand-black pt-36 pb-20 sm:pt-44 sm:pb-24 overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_center,rgba(34,197,94,0.16),transparent_65%)] pointer-events-none"></div>
+            <img src="sukar_new_icon.png" alt="" aria-hidden="true"
+                 class="absolute -right-16 -bottom-16 w-72 h-72 object-contain opacity-[0.06] pointer-events-none select-none">
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <div class="inline-flex items-center space-x-2 bg-white/5 border border-brand-green/30 px-4 py-1.5 rounded-full mb-6 reveal active">
+                    <img src="sukar_new_icon.png" alt="SK" class="w-5 h-5 object-contain rounded">
+                    <span class="text-brand-green text-xs font-bold uppercase tracking-widest">Portfolio & Execution</span>
+                </div>
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-5 reveal active reveal-delay-1">
+                    Our Project <span class="sukar-highlight">Experience</span>
+                </h1>
+                <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed reveal active reveal-delay-2">
+                    Delivering utility-scale ground-mounted solar infrastructure across Karnataka, Maharashtra, and Andhra Pradesh with unmatched precision.
+                </p>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO SUMMARY STRIP -->
+        <section class="bg-brand-dark border-y border-white/10 py-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <div>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-brand-green">10+ MW</p>
+                        <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">New RCCL Awarded</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-white">3</p>
+                        <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">Active / Ongoing Sites</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-brand-green">7</p>
+                        <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">Completed / Commissioned</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-white">100%</p>
+                        <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">Safety & Quality Focus</p>
+                    </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="container mx-auto px-4 py-12">
-            <h1 class="text-4xl font-bold text-center mb-12 text-gray-800">Ongoing Projects</h1>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
-
-                <!-- NEW Ongoing Project: Jackson Green -->
-                <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl flex flex-col">
-                    <h2 class="text-3xl font-bold mb-1">67.5 MWp / 50 MW Solar Power Project, Bellary, KA</h2>
-                    <p class="text-success font-semibold mb-2">Category: Solar Power Project | Role: Sub-Contractor (Jackson Green)</p>
-                    <p class="text-sm text-gray-500 mb-6">Duration: <strong>December 2025 – Present</strong></p>
-
-                    <div class="rounded-lg shadow-xl w-full h-full object-cover image-overlay-container mb-8">
-                        <img src="solar-bellary.webp" alt="Solar Project Bellary" class="w-full h-80 object-cover rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0A1931/FFFFFF?text=Bellary+Solar+Project'">
-                        <div class="image-overlay rounded-lg"></div>
+        <!-- ONGOING & NEWLY STARTED PROJECTS -->
+        <section class="py-20 lg:py-24 bg-brand-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
+                    <div>
+                        <div class="inline-flex items-center space-x-2 text-brand-emerald font-bold text-xs uppercase tracking-widest mb-2">
+                            <span class="w-8 h-0.5 bg-brand-green"></span>
+                            <span>Active Sites</span>
+                        </div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-black">
+                            Ongoing &amp; Newly Started Projects
+                        </h2>
                     </div>
-
-                    <h3 class="text-2xl font-bold mb-4">Project Contribution</h3>
-                    <p class="text-text-dark text-lg leading-relaxed">
-                        We are currently executing works for <strong>Jackson Green</strong> at the 67.5 MWp / 50 MW Solar Power Project located in Yarringaligi Village, Kurugodu Taluk, Bellary District, Karnataka.
-                        Our specific scope involves <strong>13.2 MW of Piling works and the construction of the ICR (Inverter Control Room)</strong>.
-                        Work commenced in December 2025 and is currently in progress.
-                    </p>
-                </div>
-            
-                <!-- Ongoing Project: Talai Village, Jalgaon -->
-                <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl flex flex-col">
-                    <h2 class="text-3xl font-bold mb-1">08 MW Grid Connected Solar PV Plant, Talai Village, Jalgaon Dist.</h2>
-                    <p class="text-success font-semibold mb-2">Category: Solar PV Plant | Role: Sub-Contractor (Megha Engineering Infrastructures Ltd)</p>
-                    <p class="text-sm text-gray-500 mb-6">Status: <strong>Ongoing</strong></p>
-
-                    <div class="rounded-lg shadow-xl w-full h-full object-cover image-overlay-container mb-8">
-                        <img src="megha-piling.webp" alt="Solar Project Jalgaon" class="w-full h-80 object-cover rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0A1931/FFFFFF?text=Jalgaon+Solar+Project'">
-                        <div class="image-overlay rounded-lg"></div>
-                    </div>
-
-                    <h3 class="text-2xl font-bold mb-4">Project Contribution</h3>
-                    <p class="text-text-dark text-lg leading-relaxed">
-                        We are currently executing comprehensive civil and structural works for <strong>Megha Engineering Infrastructures Limited</strong>. 
-                        Our scope of work includes <strong>Piling, MCR (Main Control Room) Building, ICR (Inverter Control Room), MMS (Module Mounting Structure), and Boundary Wall construction</strong>.
-                        <br><br>
-                        <strong>Highlight:</strong> We successfully executed <strong>4 MW of piling work within just 10 days</strong>, demonstrating exceptional speed and project management efficiency.
-                    </p>
-                </div>
-            
-                <!-- Ongoing Project: AYANA -->
-                <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl flex flex-col">
-                    <h2 class="text-3xl font-bold mb-1">250 MWP AYANA Project, Kadapa, AP</h2>
-                    <p class="text-success font-semibold mb-2">Category: Ground-Mounted Solar | Role: Sub-Contractor</p>
-                    <p class="text-sm text-gray-500 mb-6">Duration: <strong>October 2025 – Present</strong></p>
-
-                    <div class="rounded-lg shadow-xl w-full h-full object-cover image-overlay-container mb-8">
-                        <img src="Ayana-kadapa.webp" alt="AYANA Solar Project" class="w-full h-80 object-cover rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0A1931/FFFFFF?text=Ayana+Solar+Project'">
-                        <div class="image-overlay rounded-lg"></div>
-                    </div>
-
-                    <h3 class="text-2xl font-bold mb-4">Project Contribution</h3>
-                    <p class="text-text-dark text-lg leading-relaxed">
-                        We are currently engaged in the 250 MWP AYANA Solar Project at Kadapa, Andhra Pradesh.
-                        Our ongoing contribution focuses on <strong>30 MW MMS (Module Mounting Structure) operations under AI INFRA.</strong>,
-                        maintaining a strong emphasis on <strong>quality, safety, and precision</strong> throughout the entire execution process.
-                        The project is progressing as per schedule with strict adherence to technical and environmental standards.
+                    <p class="text-gray-600 text-sm sm:text-base mt-3 md:mt-0 max-w-md">
+                        Includes our newly awarded <strong>10.018 MWac</strong> portfolio under Ramalingam Construction Company (P) Ltd.
                     </p>
                 </div>
 
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+
+                    <!-- NEW Ongoing Project 1: Hullalli 6.5 MWac (RCCL) -->
+                    <article class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-200 hover:border-brand-green/60 hover:shadow-xl transition-all duration-500 flex flex-col reveal">
+                        <div class="relative aspect-video w-full overflow-hidden group">
+                            <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80"
+                                 alt="Hullalli 6.5 MWac Ground-Mounted Solar Site"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-black/80 via-brand-black/20 to-transparent"></div>
+                            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                                <span class="inline-flex items-center gap-1.5 bg-brand-green text-brand-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                                    <span class="w-1.5 h-1.5 bg-brand-black rounded-full animate-pulse"></span>
+                                    New &bull; Site Started
+                                </span>
+                                <span class="bg-brand-black/80 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full border border-white/15">
+                                    6.5 MWac
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-6 sm:p-8 flex flex-col flex-grow">
+                            <p class="text-xs font-bold uppercase tracking-wider text-brand-emerald mb-1">
+                                Prj-C2-07 &bull; PM-KUSUM-C &bull; SPV-12
+                            </p>
+                            <h3 class="font-display text-2xl font-bold text-brand-black mb-2">
+                                6.5 MWac Solar Power Project, Hullalli
+                            </h3>
+                            <p class="text-sm font-semibold text-gray-700 mb-4">
+                                Client: <span class="text-brand-black">Ramalingam Construction Company (P) Ltd. (RCCL)</span>
+                            </p>
+                            <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-5 flex-grow">
+                                Executing comprehensive turnkey ground-mounted solar works for <strong>RCCL Solar KA5 Private Limited (SPV-12)</strong>. Full site-wise scope covers <strong>2,496 piling foundations, 208 MMS tables, 12,480 module installations, DC &amp; AC works including earthing, civil equipment foundations &amp; fencing, MCS, commissioning, and reconciliation</strong>.
+                            </p>
+                            <div class="grid grid-cols-3 gap-3 pt-4 border-t border-gray-100 text-center">
+                                <div class="bg-brand-light rounded-xl p-2.5">
+                                    <p class="font-display font-bold text-brand-black text-sm">2,496</p>
+                                    <p class="text-[11px] text-gray-500">Piling (Nos)</p>
+                                </div>
+                                <div class="bg-brand-light rounded-xl p-2.5">
+                                    <p class="font-display font-bold text-brand-black text-sm">208</p>
+                                    <p class="text-[11px] text-gray-500">MMS Tables</p>
+                                </div>
+                                <div class="bg-brand-light rounded-xl p-2.5">
+                                    <p class="font-display font-bold text-brand-black text-sm">12,480</p>
+                                    <p class="text-[11px] text-gray-500">Modules</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- NEW Ongoing Project 2: Chandahalli 3.518 MWac (RCCL) -->
+                    <article class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-200 hover:border-brand-green/60 hover:shadow-xl transition-all duration-500 flex flex-col reveal reveal-delay-1">
+                        <div class="relative aspect-video w-full overflow-hidden group">
+                            <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80"
+                                 alt="Chandahalli 3.518 MWac Ground-Mounted Solar Site"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-black/80 via-brand-black/20 to-transparent"></div>
+                            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                                <span class="inline-flex items-center gap-1.5 bg-brand-green text-brand-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                                    <span class="w-1.5 h-1.5 bg-brand-black rounded-full animate-pulse"></span>
+                                    New &bull; Site Started
+                                </span>
+                                <span class="bg-brand-black/80 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full border border-white/15">
+                                    3.518 MWac
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-6 sm:p-8 flex flex-col flex-grow">
+                            <p class="text-xs font-bold uppercase tracking-wider text-brand-emerald mb-1">
+                                Prj-C3-34 &bull; PM-KUSUM-C &bull; SPV-12
+                            </p>
+                            <h3 class="font-display text-2xl font-bold text-brand-black mb-2">
+                                3.518 MWac Solar Power Project, Chandahalli
+                            </h3>
+                            <p class="text-sm font-semibold text-gray-700 mb-4">
+                                Client: <span class="text-brand-black">Ramalingam Construction Company (P) Ltd. (RCCL)</span>
+                            </p>
+                            <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-5 flex-grow">
+                                Executing end-to-end ground-mounted solar I&amp;C works for <strong>RCCL Solar KA5 Private Limited (SPV-12)</strong>. Full project scope includes <strong>1,351 piling foundations, 113 MMS tables, 6,755 solar module installations, DC &amp; AC electrical works including earthing, civil equipment foundations &amp; fencing, MCS, commissioning, and reconciliation</strong>.
+                            </p>
+                            <div class="grid grid-cols-3 gap-3 pt-4 border-t border-gray-100 text-center">
+                                <div class="bg-brand-light rounded-xl p-2.5">
+                                    <p class="font-display font-bold text-brand-black text-sm">1,351</p>
+                                    <p class="text-[11px] text-gray-500">Piling (Nos)</p>
+                                </div>
+                                <div class="bg-brand-light rounded-xl p-2.5">
+                                    <p class="font-display font-bold text-brand-black text-sm">113</p>
+                                    <p class="text-[11px] text-gray-500">MMS Tables</p>
+                                </div>
+                                <div class="bg-brand-light rounded-xl p-2.5">
+                                    <p class="font-display font-bold text-brand-black text-sm">6,755</p>
+                                    <p class="text-[11px] text-gray-500">Modules</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Ongoing Project 3: Hassan District (Sri Srinivasa Constructions) -->
+                    <article class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-200 hover:border-brand-green/60 hover:shadow-xl transition-all duration-500 flex flex-col lg:col-span-2 reveal">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 items-center h-full">
+                            <div class="lg:col-span-5 relative aspect-video w-full overflow-hidden group">
+                                <img src="solar-hassan.webp"
+                                     alt="Solar Project Hassan"
+                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&w=1200&q=80';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-brand-black/80 via-transparent to-transparent"></div>
+                                <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                                    <span class="inline-flex items-center gap-1.5 bg-amber-400 text-brand-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                                        <span class="w-1.5 h-1.5 bg-brand-black rounded-full animate-pulse"></span>
+                                        Ongoing
+                                    </span>
+                                    <span class="bg-brand-black/80 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full border border-white/15">
+                                        06 MWp
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+                                <p class="text-xs font-bold uppercase tracking-wider text-brand-emerald mb-1">
+                                    Solar Power Plant &bull; Complete I&amp;C Execution
+                                </p>
+                                <h3 class="font-display text-2xl sm:text-3xl font-bold text-brand-black mb-2">
+                                    06 MWp Solar Power Project, Ganjigere, Hassan Dist., KA
+                                </h3>
+                                <p class="text-sm font-semibold text-gray-700 mb-4">
+                                    Client: <span class="text-brand-black">Sri Srinivasa Constructions Pvt Ltd</span>
+                                </p>
+                                <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                                    Executing complete, end-to-end Installation &amp; Commissioning (I&amp;C) works for <strong>Sri Srinivasa Constructions Pvt Ltd</strong> at the 6 MWp ground-mounted solar plant in Ganjigere, Hassan District, Karnataka. Our complete scope of execution covers <strong>Piling, MMS (Module Mounting Structure) erection, AC &amp; DC electrical installations, and Switchyard works from start to final site commissioning and official handover</strong>, ensuring strict adherence to civil tolerances, safety, and grid-compliance standards.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
             </div>
-        </div>
-        
-        <div class="bg-gray-100 py-8">
-            <h1 class="text-4xl font-bold text-center text-gray-800">Projects Completed</h1>
-        </div>
-        
-        <!-- Projects Content -->
-        <div class="container mx-auto px-4 py-12">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
-                <!-- Project 1 -->
-                <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl flex flex-col">
-                    <h2 class="text-3xl font-bold mb-1">100 MWP CTRLS Project, Wardha, MH</h2>
-                    <p class="text-success font-semibold mb-2">Category: Ground-Mounted Solar | Role: Sub-Contractor (INSOLAR)</p>
-                    <p class="text-sm text-gray-500 mb-6">Dates: June 2024 – September 2024</p>
-                    <div class="rounded-lg shadow-xl w-full h-full object-cover image-overlay-container mb-8">
-                        <img src="solar5.webp" alt="Solar Park Civil Works" class="w-full h-80 object-cover rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0A1931/FFFFFF?text=Solar+Project+Wardha'">
-                        <div class="image-overlay rounded-lg"></div>
+        </section>
+
+        <!-- COMPLETED & COMMISSIONED PROJECTS -->
+        <section class="py-20 lg:py-24 bg-white border-t border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12 reveal">
+                    <div class="inline-flex items-center space-x-2 text-brand-emerald font-bold text-xs uppercase tracking-widest mb-2">
+                        <span class="w-8 h-0.5 bg-brand-green"></span>
+                        <span>Track Record</span>
                     </div>
-                    <h3 class="text-2xl font-bold mb-4">Our Contributions to the Project</h3>
-                    <p class="text-text-dark text-lg leading-relaxed">
-                        Executed 20 MW of piling and MMS (Module Mounting Structure) works under INSOLAR.
-                        Ensured a strong focus on quality and safety throughout the process, delivering the project on time
-                        with precision and adherence to client specifications.
-                    </p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-black">
+                        Completed &amp; Commissioned Projects
+                    </h2>
                 </div>
 
-                <!-- Project 2 -->
-                <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl flex flex-col">
-                    <h2 class="text-3xl font-bold mb-1">75 MWP SUNSOURCE Project, Koppal, KA</h2>
-                    <p class="text-success font-semibold mb-2">Category: Ground-Mounted Solar | Role: Sub-Contractor (Aditya Solar EPC)</p>
-                    <p class="text-sm text-gray-500 mb-6">Dates: March 2024 – June 2024</p>
-                    <div class="rounded-lg shadow-xl w-full h-full object-cover image-overlay-container mb-8">
-                        <img src="solar6.webp" alt="Solar Plant Construction" class="w-full h-80 object-cover rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0A1931/FFFFFF?text=Solar+Project+Koppal'">
-                        <div class="image-overlay rounded-lg"></div>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4">Our Contributions to the Project</h3>
-                    <p class="text-text-dark text-lg leading-relaxed">
-                        Executed 25 MW of piling works under Aditya Solar EPC.
-                        Maintained strong focus on safety, quality control, and precise alignment of structures.
-                        Delivered the project efficiently within the stipulated timeline.
-                    </p>
-                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
 
-                <!-- Project 3 -->
-                <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl flex flex-col">
-                    <h2 class="text-3xl font-bold mb-1">10 MWP INFINITY Project, Jalna, MH</h2>
-                    <p class="text-success font-semibold mb-2">Category: Ground-Mounted Solar | Role: Sub-Contractor</p>
-                    <p class="text-sm text-gray-500 mb-6">Dates: October 2023 – January 2024</p>
-                    <div class="rounded-lg shadow-xl w-full h-full object-cover image-overlay-container mb-8">
-                        <img src="solar1.webp" alt="Solar Mounting Structure Assembly" class="w-full h-80 object-cover rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0A1931/FFFFFF?text=Solar+Project+Jalna'">
-                        <div class="image-overlay rounded-lg"></div>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4">Our Contributions to the Project</h3>
-                    <p class="text-text-dark text-lg leading-relaxed">
-                        Executed 10 MW of ICR (Inverter Control Room), piling, and MMS works.
-                        Ensured a strong focus on quality and safety, maintaining precise alignment
-                        and achieving on-time execution to deliver a reliable solar infrastructure for our client.
-                    </p>
+                    <!-- Commissioned: Dundanahalli (Dexler Energy) -->
+                    <article class="bg-brand-light rounded-3xl overflow-hidden shadow-sm border border-gray-200 hover:border-brand-green/50 hover:shadow-xl transition-all duration-500 flex flex-col reveal">
+                        <div class="relative aspect-video w-full overflow-hidden group">
+                            <img src="dundanahalli_site.png" alt="Dundanahalli Solar Power Plant - 4.921 MW AC"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1200&q=80';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-black/75 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-4 right-4 bg-brand-emerald text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide shadow-lg">
+                                ✓ Commissioned
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-8 flex flex-col flex-grow">
+                            <p class="text-xs font-bold uppercase tracking-wider text-brand-emerald mb-1">
+                                Solar PV Plant &bull; Complete I&amp;C Execution
+                            </p>
+                            <h3 class="font-display text-2xl font-bold text-brand-black mb-2">
+                                4.921 MWp Solar PV Project, Dundanahalli, Mandya Dist., KA
+                            </h3>
+                            <p class="text-sm font-semibold text-gray-700 mb-3">
+                                Client: <span class="text-brand-black">Dexler Energy Private Limited</span>
+                            </p>
+                            <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                                Successfully commissioned complete, end-to-end Installation &amp; Commissioning (I&amp;C) works for <strong>Dexler Energy Private Limited</strong> at the 4.921 MWp solar power plant in Dundanahalli, Mandya District, Karnataka. Scope encompassed <strong>Piling, MMS structural assembly, complete AC &amp; DC cabling, Switchyard works, system testing, grid commissioning, and site handover</strong>.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Commissioned: Jalgaon (Megha Engineering) -->
+                    <article class="bg-brand-light rounded-3xl overflow-hidden shadow-sm border border-gray-200 hover:border-brand-green/50 hover:shadow-xl transition-all duration-500 flex flex-col reveal reveal-delay-1">
+                        <div class="relative aspect-video w-full overflow-hidden group">
+                            <img src="megha-piling.webp" alt="Solar Project Jalgaon"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1200&q=80';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-black/75 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-4 right-4 bg-brand-emerald text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide shadow-lg">
+                                ✓ Commissioned
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-8 flex flex-col flex-grow">
+                            <p class="text-xs font-bold uppercase tracking-wider text-brand-emerald mb-1">
+                                Solar PV Plant &bull; I&amp;C Execution
+                            </p>
+                            <h3 class="font-display text-2xl font-bold text-brand-black mb-2">
+                                08 MW Grid Connected Solar PV Plant, Talai Village, Jalgaon Dist.
+                            </h3>
+                            <p class="text-sm font-semibold text-gray-700 mb-3">
+                                Client: <span class="text-brand-black">Megha Engineering &amp; Infrastructures Limited</span>
+                            </p>
+                            <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                                Successfully commissioned comprehensive civil, structural, and I&amp;C works including <strong>Piling, MCR Building, ICR, MMS, and Boundary Wall construction</strong>. <strong class="text-brand-black">Highlight:</strong> Executed <strong>4 MW of piling work within just 10 days</strong>, demonstrating rapid delivery and site management efficiency.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Completed: Bellary (Jakson Green) -->
+                    <article class="bg-brand-light rounded-3xl overflow-hidden shadow-sm border border-gray-200 hover:border-brand-green/50 hover:shadow-xl transition-all duration-500 flex flex-col reveal">
+                        <div class="relative aspect-video w-full overflow-hidden group">
+                            <img src="solar-bellary.webp" alt="Solar Project Bellary"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-black/75 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-4 right-4 bg-brand-black text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide shadow-lg">
+                                ✓ Completed
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-8 flex flex-col flex-grow">
+                            <p class="text-xs font-bold uppercase tracking-wider text-brand-emerald mb-1">
+                                Solar Power Project &bull; Sub-Contractor
+                            </p>
+                            <h3 class="font-display text-2xl font-bold text-brand-black mb-2">
+                                67.5 MWp / 50 MW Solar Power Project, Bellary, KA
+                            </h3>
+                            <p class="text-sm font-semibold text-gray-700 mb-3">
+                                Client: <span class="text-brand-black">Jakson Green</span>
+                            </p>
+                            <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                                Executed civil works at Yarringaligi Village, Kurugodu Taluk, Bellary District, Karnataka. Delivered <strong>13.2 MW of foundation piling works and ICR (Inverter Control Room) construction</strong> strictly adhering to civil tolerance standards.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Completed: AYANA Kadapa -->
+                    <article class="bg-brand-light rounded-3xl overflow-hidden shadow-sm border border-gray-200 hover:border-brand-green/50 hover:shadow-xl transition-all duration-500 flex flex-col reveal reveal-delay-1">
+                        <div class="relative aspect-video w-full overflow-hidden group">
+                            <img src="Ayana-kadapa.webp" alt="AYANA Solar Project"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-black/75 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-4 right-4 bg-brand-black text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide shadow-lg">
+                                ✓ Completed
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-8 flex flex-col flex-grow">
+                            <p class="text-xs font-bold uppercase tracking-wider text-brand-emerald mb-1">
+                                Ground-Mounted Solar &bull; Sub-Contractor
+                            </p>
+                            <h3 class="font-display text-2xl font-bold text-brand-black mb-2">
+                                250 MWp AYANA Project, Kadapa, AP
+                            </h3>
+                            <p class="text-sm font-semibold text-gray-700 mb-3">
+                                Under: <span class="text-brand-black">AI INFRA</span>
+                            </p>
+                            <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                                Successfully delivered our scope within the 250 MWp AYANA Solar Project at Kadapa, Andhra Pradesh. Contributed <strong>30 MW MMS operations</strong> maintaining an uncompromised record in quality, structural alignment, and field safety protocols.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Completed: CTRLS Wardha -->
+                    <article class="bg-brand-light rounded-3xl overflow-hidden shadow-sm border border-gray-200 hover:border-brand-green/50 hover:shadow-xl transition-all duration-500 flex flex-col reveal">
+                        <div class="relative aspect-video w-full overflow-hidden group">
+                            <img src="solar5.webp" alt="Solar Park Civil Works"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&w=1200&q=80';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-black/75 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-4 right-4 bg-brand-black text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide shadow-lg">
+                                Jun 2024 – Sep 2024
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-8 flex flex-col flex-grow">
+                            <p class="text-xs font-bold uppercase tracking-wider text-brand-emerald mb-1">
+                                Ground-Mounted Solar &bull; Sub-Contractor
+                            </p>
+                            <h3 class="font-display text-2xl font-bold text-brand-black mb-2">
+                                100 MWp CTRLS Project, Wardha, MH
+                            </h3>
+                            <p class="text-sm font-semibold text-gray-700 mb-3">
+                                Under: <span class="text-brand-black">INSOLAR</span>
+                            </p>
+                            <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                                Executed 20 MW of piling and MMS works under INSOLAR. Ensured a strong focus on quality and safety throughout the process, delivering the project on time with precision and adherence to client specifications.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Completed: SUNSOURCE Koppal -->
+                    <article class="bg-brand-light rounded-3xl overflow-hidden shadow-sm border border-gray-200 hover:border-brand-green/50 hover:shadow-xl transition-all duration-500 flex flex-col reveal reveal-delay-1">
+                        <div class="relative aspect-video w-full overflow-hidden group">
+                            <img src="solar6.webp" alt="Solar Plant Construction"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1200&q=80';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-black/75 via-transparent to-transparent"></div>
+                            <span class="absolute bottom-4 right-4 bg-brand-black text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide shadow-lg">
+                                Mar 2024 – Jun 2024
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-8 flex flex-col flex-grow">
+                            <p class="text-xs font-bold uppercase tracking-wider text-brand-emerald mb-1">
+                                Ground-Mounted Solar &bull; Sub-Contractor
+                            </p>
+                            <h3 class="font-display text-2xl font-bold text-brand-black mb-2">
+                                75 MWp SUNSOURCE Project, Koppal, KA
+                            </h3>
+                            <p class="text-sm font-semibold text-gray-700 mb-3">
+                                Under: <span class="text-brand-black">Aditya Solar EPC</span>
+                            </p>
+                            <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                                Executed 25 MW of piling works under Aditya Solar EPC. Maintained strong focus on safety, quality control, and precise alignment of structures, delivered efficiently within the stipulated timeline.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Completed: INFINITY Jalna -->
+                    <article class="bg-brand-light rounded-3xl overflow-hidden shadow-sm border border-gray-200 hover:border-brand-green/50 hover:shadow-xl transition-all duration-500 flex flex-col lg:col-span-2 reveal">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+                            <div class="lg:col-span-5 relative aspect-video w-full overflow-hidden group">
+                                <img src="solar1.webp" alt="Solar Mounting Structure Assembly"
+                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1200&q=80';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-brand-black/75 via-transparent to-transparent"></div>
+                                <span class="absolute bottom-4 right-4 bg-brand-black text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide shadow-lg">
+                                    Oct 2023 – Jan 2024
+                                </span>
+                            </div>
+                            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+                                <p class="text-xs font-bold uppercase tracking-wider text-brand-emerald mb-1">
+                                    Ground-Mounted Solar &bull; Sub-Contractor
+                                </p>
+                                <h3 class="font-display text-2xl sm:text-3xl font-bold text-brand-black mb-2">
+                                    10 MWp INFINITY Project, Jalna, MH
+                                </h3>
+                                <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                                    Executed 10 MW of ICR (Inverter Control Room), piling, and MMS works. Ensured a strong focus on quality and safety, maintaining precise alignment and achieving on-time execution to deliver a reliable solar infrastructure.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
                 </div>
             </div>
-        </div>
-    </main>
+        </section>
 
-    <!-- Footer -->
-    <footer class="bg-primary text-white pt-16 pb-8">
-        <div class="container mx-auto px-4">
-            <!-- Top Section with Links -->
-            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 mb-8 text-white">
-                <!-- Column 1: Get in Touch -->
-                <div class="lg:col-span-2">
-                    <p class="text-text-light/80 max-w-md mb-6">Your trusted partner for specialized work in renewable energy projects.</p>
-                     <a href="contact.html" class="inline-flex items-center text-white hover:text-light-green transition-colors duration-300 group">
-                        <span class="text-lg font-medium mr-2">Get in touch</span>
-                        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        <!-- CTA BANNER -->
+        <section class="bg-brand-dark py-16 border-t border-white/10">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">
+                    Want to Partner on Our Next <span class="text-brand-green">Solar Project</span>?
+                </h2>
+                <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+                    Explore project co-investment opportunities with targeted 20% returns (~5-month cycle) or connect with our execution team.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="invest.html" class="w-full sm:w-auto inline-flex items-center justify-center bg-brand-green hover:bg-brand-emerald text-brand-black font-bold px-8 py-4 rounded-full transition-all duration-300 shadow-[0_0_25px_rgba(34,197,94,0.35)] transform hover:-translate-y-0.5">
+                        Explore Investment Page
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                    <a href="contact.html" class="w-full sm:w-auto inline-flex items-center justify-center bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-8 py-4 rounded-full transition-all duration-300">
+                        Contact Our Team
                     </a>
                 </div>
-                <!-- Column 2: About -->
+            </div>
+        </section>
+
+        <!-- OVERSIZED ANIMATED TEXT MARQUEE (Matching index.html) -->
+        <section class="marquee-section" aria-hidden="true">
+            <div class="marquee-track">
+                <span class="marquee-item">SUKAR GREEN ENERGY &nbsp;&bull;&nbsp;</span>
+                <span class="marquee-item">SUKAR GREEN ENERGY &nbsp;&bull;&nbsp;</span>
+                <span class="marquee-item">SUKAR GREEN ENERGY &nbsp;&bull;&nbsp;</span>
+                <span class="marquee-item">SUKAR GREEN ENERGY &nbsp;&bull;&nbsp;</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER (Matching index.html) -->
+    <footer class="bg-brand-black text-white pt-16 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+                <div class="lg:col-span-2">
+                    <img src="sukar_new_white_bg.png" alt="SUKAR GREEN ENERGY" class="h-12 w-auto object-contain rounded mb-4"
+                         onerror="this.onerror=null; this.src='https://placehold.co/200x48/070B09/22C55E?text=SUKAR';">
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm mb-6">
+                        Your trusted partner for specialized contracting and execution in renewable energy projects across India.
+                    </p>
+                    <a href="contact.html" class="inline-flex items-center text-brand-green hover:text-white font-semibold text-sm transition-colors">
+                        Start a Conversation &rarr;
+                    </a>
+                </div>
+
                 <div>
-                    <h4 class="text-xl font-bold font-heading mb-4 uppercase text-success">About</h4>
-                    <ul class="space-y-2 text-text-light/80">
-                        <li><a href="index.html" class="hover:text-success transition-colors">Home</a></li>
-                        <li><a href="about.html" class="hover:text-success transition-colors">Why Sukar Energy</a></li>
-                        <li><a href="contact.html" class="hover:text-success transition-colors">Contact</a></li>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-4">Company</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="index.html" class="hover:text-brand-green transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-brand-green transition-colors">Why Sukar Energy</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-green transition-colors">Contact</a></li>
                     </ul>
                 </div>
-                <!-- Column 3: What We Do -->
+
                 <div>
-                    <h4 class="text-xl font-bold font-heading mb-4 uppercase text-success">What We Do</h4>
-                    <ul class="space-y-2 text-text-light/80">
-                        <li><a href="services.html" class="hover:text-success transition-colors">Services</a></li>
-                        <li><a href="projects.html" class="hover:text-success transition-colors">Projects</a></li>
-                         <li><a href="about.html" class="hover:text-success transition-colors">About Us</a></li>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-4">What We Do</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="services.html" class="hover:text-brand-green transition-colors">Services</a></li>
+                        <li><a href="projects.html" class="hover:text-brand-green transition-colors">Projects</a></li>
+                        <li><a href="invest.html" class="hover:text-brand-green transition-colors">Invest</a></li>
                     </ul>
                 </div>
-                <!-- Column 4: Contact Details -->
+
                 <div>
-                    <h4 class="text-xl font-bold font-heading mb-4 uppercase text-success">Contact Details</h4>
-                    <ul class="space-y-2 text-text-light/80">
-                        <li><a href="mailto:contact@sukargreenenergy.com" class="hover:text-success transition-colors">contact@sukargreenenergy.com</a></li>
-                        <li><a href="tel:+919535325933" class="hover:text-success transition-colors">+91 9535325933</a></li>
-                        <li>#541, Ward 6, Siruguppa,<br>Bellary, KA, India</li>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-4">Contact</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="mailto:contact@sukargreenenergy.com" class="hover:text-brand-green transition-colors break-all">contact@sukargreenenergy.com</a></li>
+                        <li><a href="tel:+919535325933" class="hover:text-brand-green transition-colors">+91 9535325933</a></li>
+                        <li class="leading-relaxed">#541, Ward 6, Siruguppa,<br>Bellary, KA, India</li>
                     </ul>
                 </div>
             </div>
-    
-            <!-- Border -->
-            <div class="border-t border-gray-700 mt-8"></div>
 
-            <!-- DESKTOP FOOTER -->
-            <div class="hidden md:flex pt-6 justify-between items-center text-sm text-text-light/80">
-                <!-- Desktop: Logo & Copyright -->
-                <div class="flex items-center">
-                    <img src="sukarbackgroundremoved.png" alt="SUKAR GREEN ENERGY Logo" class="h-8 mr-4" onerror="this.onerror=null; this.src='https://placehold.co/100x32/0A1931/FFFFFF?text=SUKAR';">
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <div class="flex items-center space-x-3">
+                    <img src="sukar_new_icon.png" alt="SK" class="w-6 h-6 object-contain rounded">
                     <span>&copy; <span class="current-year"></span> SUKAR GREEN ENERGY. All Rights Reserved.</span>
                 </div>
-                <!-- Legal Links -->
-                <!-- FIX: Corrected hrefs to link to the policy pages -->
-                <div class="flex flex-wrap justify-center items-center text-center gap-x-4 gap-y-2">
-                    <a href="cookie-policy.html" class="hover:text-success transition-colors">Cookie Policy</a>
-                    <a href="terms-and-conditions.html" class="hover:text-success transition-colors">Terms and Conditions</a>
-                    <a href="privacy-policy.html" class="hover:text-success transition-colors">Privacy Policy</a>
-                    <a href="contact.html" class="hover:text-success transition-colors">Sitemap</a>
+
+                <div class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+                    <a href="cookie-policy.html" class="hover:text-brand-green transition-colors">Cookie Policy</a>
+                    <a href="terms-and-conditions.html" class="hover:text-brand-green transition-colors">Terms & Conditions</a>
+                    <a href="privacy-policy.html" class="hover:text-brand-green transition-colors">Privacy Policy</a>
+                    <a href="contact.html" class="hover:text-brand-green transition-colors">Sitemap</a>
                 </div>
-                <!-- Designer Credit -->
+
                 <div>
-                      <p class="designer-credit">
-                        Designed by <a href="https://nehkarsolutions.com" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-light-green transition-colors">Nehkar Solutions</a>
-                    </p>
+                    Designed by <a href="https://nehkarsolutions.com" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-brand-green font-semibold transition-colors">Nehkar Solutions</a>
                 </div>
             </div>
-    
-            <!-- MOBILE FOOTER -->
-            <div class="block md:hidden pt-8 text-sm text-text-light/80">
-                <div class="flex flex-col gap-y-6">
-                    <!-- Top Row: Legal Links -->
-                    <!-- FIX: Corrected hrefs to link to the policy pages -->
-                    <div class="flex flex-nowrap justify-start gap-x-4 text-left text-xs">
-                        <a href="cookie-policy.html" class="hover:text-success transition-colors whitespace-nowrap">Cookie Policy</a>
-                        <a href="terms-and-conditions.html" class="hover:text-success transition-colors whitespace-nowrap">Terms & Conditions</a>
-                        <a href="privacy-policy.html" class="hover:text-success transition-colors whitespace-nowrap">Privacy Policy</a>
-                    </div>
-    
-                    <!-- Middle Row: Sitemap & Copyright -->
-                    <div class="flex flex-nowrap justify-start items-center gap-x-3 text-left text-xs">
-                        <a href="contact.html" class="hover:text-success transition-colors">Sitemap</a>
-                        <span>&copy; <span class="current-year"></span> SUKAR GREEN ENERGY. All Rights Reserved.</span>
-                    </div>
-    
-                    <!-- Bottom Row: Logo & Designer -->
-                    <div class="flex justify-between items-center w-full pt-4">
-                        <!-- Logo -->
-                        <a href="index.html">
-                             <img src="sukarbackgroundremoved.png" alt="SUKAR GREEN ENERGY Logo" class="h-8" onerror="this.onerror=null; this.src='https://placehold.co/100x32/0A1931/FFFFFF?text=SUKAR';">
-                        </a>
-                        <!-- Designer Credit -->
-                        <p class="text-right">
-                            Designed by <a href="https://nehkarsolutions.com" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-light-green transition-colors">Nehkar Solutions</a>
-                        </p>
-                    </div>
-                </div>
-            </div>
-    
         </div>
     </footer>
 
+    <!-- JAVASCRIPT -->
     <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // --- Mobile Menu Toggle ---
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const closeMenuButton = document.getElementById('close-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.remove('translate-x-full');
-        });
-
-        closeMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.add('translate-x-full');
-        });
-
-        // --- Active Nav Link ---
-        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-        const mainHeaderLinks = document.querySelectorAll('.nav-link');
-        const mobileNavLinks = document.querySelectorAll('.nav-link-mobile');
-
-        const setActiveLink = (links) => {
-            links.forEach(link => {
-                const linkPage = link.getAttribute('href');
-                if (linkPage === currentPage || (currentPage === '' && linkPage === 'index.html')) {
-                    link.classList.add('active');
-                }
+        document.addEventListener('DOMContentLoaded', () => {
+            // Preloader Fade Out
+            const preloader = document.getElementById('preloader');
+            window.addEventListener('load', () => {
+                setTimeout(() => preloader.classList.add('hidden-loader'), 350);
             });
-        }
-        
-        setActiveLink(mainHeaderLinks);
-        setActiveLink(mobileNavLinks);
+            setTimeout(() => preloader.classList.add('hidden-loader'), 1100);
 
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-button');
+            const closeMenuBtn = document.getElementById('close-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
 
-        // --- Footer Current Year ---
-        document.querySelectorAll('.current-year').forEach(span => {
-            span.textContent = new Date().getFullYear();
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('translate-x-full'));
+            closeMenuBtn.addEventListener('click', () => mobileMenu.classList.add('translate-x-full'));
+
+            // Dynamic Current Year
+            document.querySelectorAll('.current-year').forEach(el => {
+                el.textContent = new Date().getFullYear();
+            });
+
+            // Sticky Glass Header on Scroll
+            const header = document.getElementById('main-header');
+            const handleScroll = () => {
+                if (window.scrollY > 40) {
+                    header.classList.remove('bg-transparent', 'py-4');
+                    header.classList.add('bg-brand-black/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10', 'py-2.5');
+                } else {
+                    header.classList.add('bg-transparent', 'py-4');
+                    header.classList.remove('bg-brand-black/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10', 'py-2.5');
+                }
+            };
+            window.addEventListener('scroll', handleScroll);
+            handleScroll();
+
+            // Scroll Reveal Observer
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
         });
-        
-        // --- Dynamic Header on Scroll ---
-        const header = document.getElementById('main-header');
-        const heroSection = document.getElementById('hero-section');
-        const scrollThreshold = 50; 
-
-        function handleScroll() {
-            if (window.scrollY >= scrollThreshold) {
-                header.classList.remove('absolute', 'top-5');
-                header.classList.add('fixed', 'top-0', 'bg-primary/95', 'backdrop-blur-sm', 'shadow-lg');
-                if (heroSection) {
-                    heroSection.classList.add('scrolled');
-                }
-            } else {
-                header.classList.remove('fixed', 'top-0', 'bg-primary/95', 'backdrop-blur-sm', 'shadow-lg');
-                header.classList.add('absolute', 'top-5');
-                if (heroSection) {
-                    heroSection.classList.remove('scrolled');
-                }
-            }
-        }
-
-        window.addEventListener('scroll', handleScroll);
-        handleScroll();
-    });
     </script>
     <script src="cookie-consent.js" defer></script>
 </body>
